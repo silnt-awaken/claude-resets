@@ -11,7 +11,7 @@ import { toolDict } from '../i18n/tools';
 
 export const CLAUDE_STATUS_URL = 'https://status.claude.com/';
 export const USAGE_HELP_URL = 'https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work';
-export const CLAUDE_CODE_HELP_URL = 'https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan';
+export const CLAUDE_CODE_HELP_URL = 'https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan';
 export const API_RATE_LIMITS_URL = 'https://platform.claude.com/docs/en/api/rate-limits';
 
 export function xSearchUrl(sources: SourceAccount[]): string {

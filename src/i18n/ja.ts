@@ -265,7 +265,7 @@ export const ja: Dict = {
     status: 'Claude ステータスページ',
     statusNote: 'ステータスページの障害情報は、リセットの約束ではありません。',
     usageHelp: '使用制限の仕組み（公式ヘルプ）',
-    claudeCodeHelp: 'Pro と Max プランでの Claude Code（公式ヘルプ）',
+    claudeCodeHelp: 'Pro・Max・Ultra プランでの Claude Code（公式ヘルプ）',
     limitations: '制限事項',
     notExhaustive: 'この一覧は記録済みの事例に基づいています。Anthropic スタッフの網羅的なリストでも、次に誰が投稿するかの予測でもありません。',
   },

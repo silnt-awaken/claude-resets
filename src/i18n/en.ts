@@ -266,7 +266,7 @@ export const en = {
     status: 'Claude status page',
     statusNote: 'An incident on the status page is not a promise of a reset.',
     usageHelp: 'How usage limits work (official help)',
-    claudeCodeHelp: 'Claude Code on Pro and Max plans (official help)',
+    claudeCodeHelp: 'Claude Code on Pro, Max and Ultra plans (official help)',
     limitations: 'Limitations',
     notExhaustive: 'This list is based on documented examples. It is not an exhaustive list of Anthropic staff or a prediction of who will post next.',
   },

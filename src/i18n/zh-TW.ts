@@ -265,7 +265,7 @@ export const zhTW: Dict = {
     status: 'Claude 狀態頁面',
     statusNote: '狀態頁面上的事件並不代表承諾會重置。',
     usageHelp: '用量限制如何運作（官方說明）',
-    claudeCodeHelp: 'Pro 與 Max 方案的 Claude Code（官方說明）',
+    claudeCodeHelp: 'Pro、Max 與 Ultra 方案的 Claude Code（官方說明）',
     limitations: '限制',
     notExhaustive: '此清單以有記錄的例子為依據，並非 Anthropic 員工的完整名單，也不是預測誰會下一個發文。',
   },

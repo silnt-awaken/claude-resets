@@ -265,7 +265,7 @@ export const ko: Dict = {
     status: 'Claude 상태 페이지',
     statusNote: '상태 페이지의 장애가 리셋을 약속하는 것은 아닙니다.',
     usageHelp: '사용량 한도 작동 방식 (공식 도움말)',
-    claudeCodeHelp: 'Pro 및 Max 플랜의 Claude Code (공식 도움말)',
+    claudeCodeHelp: 'Pro, Max 및 Ultra 플랜의 Claude Code (공식 도움말)',
     limitations: '한계',
     notExhaustive: '이 목록은 문서화된 사례를 기반으로 합니다. Anthropic 직원 전체 목록도, 다음에 누가 게시할지에 대한 예측도 아닙니다.',
   },

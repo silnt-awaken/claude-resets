@@ -263,7 +263,7 @@ export const zhCN: Dict = {
     status: 'Claude 状态页',
     statusNote: '状态页上出现故障并不代表承诺会重置。',
     usageHelp: '用量限制如何运作（官方帮助）',
-    claudeCodeHelp: 'Pro 和 Max 计划中的 Claude Code（官方帮助）',
+    claudeCodeHelp: 'Pro、Max 和 Ultra 计划中的 Claude Code（官方帮助）',
     limitations: '局限性',
     notExhaustive: '本列表基于有据可查的示例，并非 Anthropic 员工的完整名单，也不是对谁会下一个发帖的预测。',
   },
