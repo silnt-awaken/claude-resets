@@ -388,7 +388,7 @@ export const zhCN: Dict = {
     method: '核实方式',
     related: '相关事件',
     back: '返回追踪器',
-    translatedNote: '摘要以英文撰写并在编辑时翻译。引文保留原文语言。',
+    translatedNote: '摘要和备注以英文撰写并在编辑时翻译。引文保留原文语言。',
     notes: '备注',
     posted: '发布时间',
     kind: '类型',

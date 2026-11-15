@@ -2,7 +2,7 @@ import type { FC } from 'hono/jsx';
 import type { ResetEvent, SourceAccount } from '../domain/types';
 import { isSearchIndexed } from '../domain/content';
 import { formatDate, formatUtcDateTime, interpolate, localizePath } from '../i18n';
-import { AbsoluteTime, Avatar, BegTotal, RelativeTime, ScopeChips, SourceCard, localizedSummary, localizedTitle, planChipLabel } from './components';
+import { AbsoluteTime, Avatar, BegTotal, RelativeTime, ScopeChips, SourceCard, localizedNotes, localizedSummary, localizedTitle, planChipLabel } from './components';
 import { ArrowIcon, CupIcon } from './icons';
 import { Layout, type PageContext } from './layout';
 import { ResetOfferCard } from './reset-offer';
@@ -230,6 +230,7 @@ export const ResetPage: FC<{ ctx: PageContext; e: ResetEvent; related: ResetEven
   const { t, locale, cfg, now } = ctx;
   const title = localizedTitle(e, locale);
   const summary = localizedSummary(e, locale);
+  const notes = localizedNotes(e, locale);
   return (
     <Layout ctx={ctx} title={`${title} | ${cfg.siteName}`} description={summary} noindex={!isSearchIndexed(e)}>
       <p class="section" style="margin-top:20px">
@@ -370,10 +371,10 @@ export const ResetPage: FC<{ ctx: PageContext; e: ResetEvent; related: ResetEven
         </section>
       ) : null}
 
-      {e.notes ? (
+      {notes ? (
         <section class="section prose">
           <h2>{t.reset.notes}</h2>
-          {e.notes.split(/\n{2,}/).map((para) => para.trim()).filter(Boolean).map((para) => <p>{para}</p>)}
+          {notes.split(/\n{2,}/).map((para) => para.trim()).filter(Boolean).map((para) => <p>{para}</p>)}
         </section>
       ) : null}
       <AdSlot ctx={ctx} placement="reset-end" />

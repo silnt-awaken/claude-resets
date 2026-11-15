@@ -63,6 +63,11 @@ export interface Translation {
   summary: string;
 }
 
+/** A reset's translated text; `notes` falls back to the English notes when absent. */
+export interface EventTranslation extends Translation {
+  notes?: string;
+}
+
 /** Short editorial notices. Display expiry is not a claim about an offer's deadline. */
 export interface SiteNotice extends Translation {
   id: string;
@@ -98,7 +103,7 @@ export interface ResetEvent {
   title: string;
   summary: string;
   originalLanguage: 'en';
-  translations: Partial<Record<OtherLocale, Translation>>;
+  translations: Partial<Record<OtherLocale, EventTranslation>>;
   translationStatus: 'authored' | 'machine' | 'none';
   time: EventTime;
   effectiveAt?: string | null;

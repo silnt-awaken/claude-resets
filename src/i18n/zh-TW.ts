@@ -391,7 +391,7 @@ export const zhTW: Dict = {
     method: '驗證方式',
     related: '相關事件',
     back: '返回追蹤器',
-    translatedNote: '摘要以英文撰寫並於編寫時翻譯。引文保留原始語言。',
+    translatedNote: '摘要與備註以英文撰寫並於編寫時翻譯。引文保留原始語言。',
     notes: '備註',
     posted: '發文時間',
     kind: '類型',

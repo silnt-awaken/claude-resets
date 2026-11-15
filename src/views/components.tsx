@@ -35,6 +35,12 @@ export function localizedSummary(e: ResetEvent, locale: Locale): string {
   return e.translations[locale]?.summary ?? e.summary;
 }
 
+/** Editor notes in the page language, falling back to the English notes. */
+export function localizedNotes(e: ResetEvent, locale: Locale): string | undefined {
+  if (locale === 'en') return e.notes;
+  return e.translations[locale]?.notes ?? e.notes;
+}
+
 export function primarySource(e: ResetEvent): EventSource {
   return e.sources.find((s) => s.role === 'original') ?? e.sources[0]!;
 }

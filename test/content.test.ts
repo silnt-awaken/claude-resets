@@ -99,6 +99,18 @@ describe('classification fixtures', () => {
     expect(both.ok).toBe(true);
   });
 
+  it('rejects translated notes without English notes and warns when English notes are untranslated', () => {
+    const review = { lastSourceReviewAt: '2026-09-01T00:00:00Z', note: '' };
+    const base = makeEvent({});
+    const orphan = { ...base, notes: undefined, translations: { ...base.translations, ko: { ...base.translations.ko!, notes: '메모' } } };
+    const rejected = validateContent({ events: [orphan], sources: snapshotFor([]).sources, sponsors: [], perks: [], research: [], review });
+    expect(rejected.ok).toBe(false);
+    if (!rejected.ok) expect(rejected.errors.join('\n')).toMatch(/ko notes need English notes/);
+    const untranslated = validateContent({ events: [{ ...base, notes: 'Editor context.' }], sources: snapshotFor([]).sources, sponsors: [], perks: [], research: [], review });
+    expect(untranslated.ok).toBe(true);
+    if (untranslated.ok) expect(untranslated.warnings.join('\n')).toMatch(/notes are not translated for zh-CN, zh-TW, ja, ko/);
+  });
+
   it('rejects an announced event without a schedule and a retraction without a reason', () => {
     const bad1 = makeEvent({ eventStatus: 'announced' });
     const bad2 = makeEvent({ eventStatus: 'retracted' });

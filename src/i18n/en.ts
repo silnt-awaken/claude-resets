@@ -392,7 +392,7 @@ export const en = {
     method: 'Verification method',
     related: 'Related events',
     back: 'Back to tracker',
-    translatedNote: 'Summary written in English and translated during authoring. Quotes stay in the original language.',
+    translatedNote: 'Summary and notes written in English and translated during authoring. Quotes stay in the original language.',
     notes: 'Notes',
     posted: 'Posted',
     kind: 'Kind',

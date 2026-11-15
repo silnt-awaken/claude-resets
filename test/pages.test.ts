@@ -137,6 +137,18 @@ describe('pages', () => {
     const notes = (await (await request('/resets/2026-11-10-full-reset-pro-max-ultra-team')).text()).split('<h2>Notes</h2>')[1]!.split('</section>')[0]!;
     expect(notes.match(/<p>/g)!.length).toBeGreaterThan(1);
     expect(notes).not.toContain('\n\n');
+    // Translated pages show translated notes, in the same number of paragraphs as the English ones.
+    for (const [path, heading, phrase] of [
+      ['/ko/resets/2026-11-10-full-reset-pro-max-ultra-team', '메모', '한국·일본 시간'],
+      ['/ja/resets/2026-11-10-full-reset-pro-max-ultra-team', '備考', '日本時間・韓国時間'],
+      ['/zh-TW/resets/2026-11-10-full-reset-pro-max-ultra-team', '備註', '台北與北京時間'],
+      ['/zh-CN/resets/2026-11-10-full-reset-pro-max-ultra-team', '备注', '台北和北京时间'],
+    ] as const) {
+      const local = (await (await request(path)).text()).split(`<h2>${heading}</h2>`)[1]!.split('</section>')[0]!;
+      expect(local, path).toContain(phrase);
+      expect(local, path).not.toContain('When to use it');
+      expect(local.match(/<p>/g)!.length, path).toBe(notes.match(/<p>/g)!.length);
+    }
     for (const path of ['/resets/2026-09-22-opus-5-5-reset', '/ko/resets/2026-11-10-full-reset-pro-max-ultra-team', '/tools']) {
       const html = await (await request(path)).text();
       expect(html, path).toContain('<meta name="robots" content="index,follow,max-image-preview:large"');

@@ -391,7 +391,7 @@ export const ko: Dict = {
     method: '검증 방법',
     related: '관련 이벤트',
     back: '트래커로 돌아가기',
-    translatedNote: '요약은 영어로 작성한 뒤 작성 과정에서 번역했습니다. 인용문은 원문 언어 그대로입니다.',
+    translatedNote: '요약과 메모는 영어로 작성한 뒤 작성 과정에서 번역했습니다. 인용문은 원문 언어 그대로입니다.',
     notes: '메모',
     posted: '게시',
     kind: '종류',

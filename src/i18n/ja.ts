@@ -391,7 +391,7 @@ export const ja: Dict = {
     method: '検証方法',
     related: '関連イベント',
     back: 'トラッカーに戻る',
-    translatedNote: '要約は英語で書かれ、作成時に翻訳されています。引用は原語のままです。',
+    translatedNote: '要約と備考は英語で書かれ、作成時に翻訳されています。引用は原語のままです。',
     notes: '備考',
     posted: '投稿',
     kind: '種類',

@@ -10,6 +10,7 @@ const httpsUrl = z.url().refine((u) => u.startsWith('https://'), { message: 'mus
 const otherLocales = LOCALES.filter((l) => l !== 'en') as readonly ('zh-CN' | 'zh-TW' | 'ja' | 'ko')[];
 
 const translationSchema = z.object({ title: z.string().min(1).max(200), summary: z.string().min(1).max(2000) });
+const eventTranslationSchema = translationSchema.extend({ notes: z.string().min(1).max(4000).optional() });
 
 const eventSourceSchema = z.object({
   url: httpsUrl,
@@ -60,10 +61,10 @@ export const resetEventSchema = z
     summary: z.string().min(1).max(2000),
     originalLanguage: z.literal('en'),
     translations: z.object({
-      'zh-CN': translationSchema.optional(),
-      'zh-TW': translationSchema.optional(),
-      ja: translationSchema.optional(),
-      ko: translationSchema.optional(),
+      'zh-CN': eventTranslationSchema.optional(),
+      'zh-TW': eventTranslationSchema.optional(),
+      ja: eventTranslationSchema.optional(),
+      ko: eventTranslationSchema.optional(),
     }),
     translationStatus: z.enum(['authored', 'machine', 'none']),
     time: eventTimeSchema,
@@ -99,6 +100,9 @@ export const resetEventSchema = z
     if (e.editorialStatus === 'published' && e.verificationStatus !== 'verified') ctx.addIssue({ code: 'custom', message: `${e.id}: published events must be verified` });
     if (e.editorialStatus === 'published') {
       for (const l of otherLocales) if (!e.translations[l]) ctx.addIssue({ code: 'custom', message: `${e.id}: published events need a ${l} translation` });
+    }
+    for (const l of otherLocales) {
+      if (e.translations[l]?.notes && !e.notes) ctx.addIssue({ code: 'custom', message: `${e.id}: ${l} notes need English notes to translate` });
     }
     if (e.windows.includes('unspecified') && e.windows.length > 1) ctx.addIssue({ code: 'custom', message: `${e.id}: 'unspecified' window cannot be combined with named windows` });
     if (e.sources.filter((s) => s.role === 'original').length === 0 && e.editorialStatus === 'published')
@@ -288,6 +292,10 @@ export function validateContent(raw: RawContent): ValidationResult {
       if (!events.data.some((x) => x.id === rel)) errors.push(`${e.id}: relatedEventIds references unknown event ${rel}`);
     }
     if (e.translationStatus === 'machine') warnings.push(`${e.id}: translations are machine-generated and not reviewed`);
+    if (e.editorialStatus === 'published' && e.notes) {
+      const missing = otherLocales.filter((l) => !e.translations[l]?.notes);
+      if (missing.length) warnings.push(`${e.id}: notes are not translated for ${missing.join(', ')} (English notes are shown there)`);
+    }
   }
   const seenSlugs = new Set<string>();
   for (const s of sponsors.data) {
