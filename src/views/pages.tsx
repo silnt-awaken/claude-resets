@@ -373,7 +373,7 @@ export const ResetPage: FC<{ ctx: PageContext; e: ResetEvent; related: ResetEven
       {e.notes ? (
         <section class="section prose">
           <h2>{t.reset.notes}</h2>
-          <p>{e.notes}</p>
+          {e.notes.split(/\n{2,}/).map((para) => para.trim()).filter(Boolean).map((para) => <p>{para}</p>)}
         </section>
       ) : null}
       <AdSlot ctx={ctx} placement="reset-end" />

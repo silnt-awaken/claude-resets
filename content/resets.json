@@ -68,14 +68,14 @@
       }
     ],
     "firstPublishedAt": "2026-11-10T22:13:44Z",
-    "revisedAt": "2026-11-10T22:13:44Z",
-    "revision": 1,
+    "revisedAt": "2026-11-15T13:51:42Z",
+    "revision": 2,
     "alertRevision": 1,
     "relatedEventIds": [
       "2026-11-09-fable-5-2-resets",
       "2026-11-09-fable-5-2-pro-reset"
     ],
-    "notes": "Announced November 10, 2026, the day after the Fable 5.2 resets, and separate from them: it covers all models and both the five-hour and weekly limits. The cutoff is December 10, 2026 at 2:00 PM PT (22:00 UTC). No help-center article was found at the time of writing."
+    "notes": "This is the broadest redeemable reset recorded on this site. Each earlier offer came with a condition: the September 22 Opus 5.5 reset did not say which limits it restored, Claude Duet resets require admission to a US-only preview, and Fable resets give back only weekly usage spent on Fable models. This one goes to every Pro, Max, Ultra and Team user and covers all models and both the five-hour and weekly limits. Anthropic framed it as a make-good: it had fixed a few small issues that used more limits than intended, and the Fable resets had done little for people who had already hit their weekly limits on all models.\n\nWhen to use it: a reset puts your usage back to full immediately, but your weekly limit still resets at its usual day and time, which Settings → Usage shows. A reset only gives back what you have already used, so redeeming it early, or the day before your scheduled weekly reset, wastes most of it. It is worth the most when you hit your weekly limit with several days left in your week. If only a five-hour session ran out, waiting for that window to refill costs at most five hours and saves the reset for a bigger shortfall. Once used, it can't be undone.\n\nHow to redeem: on the web, in Claude Desktop or in the mobile apps, open Settings → Usage → Limit resets and select \"Reset for free\" (clau.de/reset opens the same page). Anthropic's limit-reset help article says the same button appears on the message you see when you reach a limit, and that it isn't available inside Claude Code in a terminal or IDE. The restored usage still applies to Claude Code, because limits are shared across your account. A reset doesn't refund extra usage you have already been billed for, and it is lost if you cancel or downgrade before using it.\n\nYou may be holding several resets at once, each with its own expiry in Settings → Usage. A Pro subscriber admitted to Claude Duet can have this one plus three Duet resets (and, until November 16, a Fable reset). A Max or Ultra subscriber of more than a year who is also in Duet can have this one, three Fable resets and a Duet reset. Use a Fable reset when Fable usage is what ran out, and keep this one for when the all-model weekly limit is the problem. When two full resets are available, use the one that expires first: this one (December 10) before Duet's (December 15).\n\nDeadline: December 10, 2026 at 2:00 PM PT, which is 22:00 UTC, or December 11 at 07:00 in Seoul and Tokyo and 06:00 in Taipei and Beijing. As of November 15, 2026 we found no help-center article for this specific offer; the announcement and Anthropic's general limit-reset article are the sources."
   },
   {
     "id": "2026-11-09-fable-5-2-resets",
@@ -170,13 +170,13 @@
       }
     ],
     "firstPublishedAt": "2026-11-09T20:24:45Z",
-    "revisedAt": "2026-11-09T20:24:45Z",
-    "revision": 1,
+    "revisedAt": "2026-11-15T13:51:42Z",
+    "revision": 2,
     "alertRevision": 1,
     "relatedEventIds": [
       "2026-11-09-fable-5-2-pro-reset"
     ],
-    "notes": "Fable 5.2 launched November 9, 2026. The X post names Ultra and Team Premium; the help article also includes Max plans and legacy seat-based Enterprise premium seats, and gives the cutoff as March 8, 2027 at 11:59 pm PT. Tenure counts from the first paid bill (the organization’s on Team and Enterprise). Verified Ultra accounts have no five-hour limit, so a reset only affects their weekly limit. The same announcement grants Pro and Team standard seats a separate offer recorded as 2026-11-09-fable-5-2-pro-reset."
+    "notes": "A Fable reset is narrower than a full reset. On the weekly limit it gives back only the usage you spent on Fable models (Fable 5.2, 5.1 and 5); usage on other models stays. If your account has a five-hour limit, it refills the whole five-hour window, including usage on other models. For example, if you have used 70% of your weekly limit, 40% on Fable models and 30% on others, a Fable reset takes you back to 30%. If almost all of your weekly usage is on other models, a Fable reset gives back little on the weekly limit. Anthropic acknowledged this the next day, when it gave every Pro, Max, Ultra and Team user one free full reset.\n\nBecause it also refills the five-hour window, a Fable reset can rescue a session even if you rarely use Fable. Verified Ultra accounts have no five-hour limit, so for them it only restores Fable usage on the weekly limit. A reset never raises your limits, including any cap on Fable usage, and it can't be undone.\n\nHow many you get depends on paid tenure at launch: under six months one, six to 12 months two, more than 12 months three. Tenure counts from your first paid bill (your first app-store bill if you subscribed through Apple or Google), and a gap after cancelling doesn't restart the clock. On Team and Enterprise plans it counts from the organization's first paid bill, so every premium seat in one organization gets the same number. Paid billing had to be in place before November 9, 2026 at 10:00 am PT, and seat holders had to have joined the organization by then. Subscriptions still in a free trial at that time receive their resets once they convert to paid; self-serve Team trials count as paid.\n\nAt 119 days this is the longest redemption window recorded here: the resets expire March 8, 2027 at 11:59 pm PT (March 9 at 07:59 UTC, 16:59 in Seoul and Tokyo, 15:59 in Taipei and Beijing). There is no need to rush, but they disappear if you cancel or downgrade before using them. If you also hold the November 10 full reset, use that one first when your all-model weekly limit runs out (it expires December 10), and keep Fable resets for weeks when Fable usage is what runs out.\n\nThe X post names Ultra and Team Premium; the help article also includes Max plans and premium seats on legacy seat-based Enterprise plans. HIPAA-ready Enterprise plans are excluded. Pro plans and Team standard seats received a separate offer instead: a week of included Fable usage plus one Fable reset that expires November 16, 2026."
   },
   {
     "id": "2026-11-09-fable-5-2-pro-reset",
@@ -269,13 +269,13 @@
       }
     ],
     "firstPublishedAt": "2026-11-09T20:24:45Z",
-    "revisedAt": "2026-11-09T20:24:45Z",
-    "revision": 1,
+    "revisedAt": "2026-11-15T13:51:42Z",
+    "revision": 2,
     "alertRevision": 1,
     "relatedEventIds": [
       "2026-11-09-fable-5-2-resets"
     ],
-    "notes": "Shares its announcement with 2026-11-09-fable-5-2-resets but is a separate offer: different plans and a much earlier expiry (November 16, 2026 at 11:59 pm PT). The default model does not change; readers must pick a Fable model in the model picker. Fable models draw down limits faster than other models."
+    "notes": "This offer had two parts, both ending November 16, 2026 at 11:59 pm PT (November 17 at 07:59 UTC, 16:59 in Seoul and Tokyo, 15:59 in Taipei and Beijing). First, from launch on November 9, Pro plans and Team standard seats could use every Fable model (Fable 5.2, 5.1 and 5) inside their plan's weekly limits, up to 50% of those limits, at no extra cost. After that 50%, or once the week ends, Fable usage is billed to usage credits if you have them turned on. Any unused part of the allowance does not carry over.\n\nSecond, one Fable limit reset. On the weekly limit it gives back only usage spent on Fable models, and it refills the whole five-hour window, including usage on other models. That makes it useful even if you never tried Fable: a reset can be used at any time before it expires, not only at a limit, so on the last day an unused one is best spent refilling a five-hour session you have run down. Once used it can't be undone. It expires earlier than every other reset available at the same time, so if you hold several, use this one first.\n\nYour default model does not change. To try Fable, pick a Fable model in the model picker, and keep an eye on Settings → Usage: Fable models use limits faster than other Claude models.\n\nEligibility required paid billing before November 9, 2026 at 10:00 am PT (on Team, the organization's billing, and seat holders had to have joined by then). Subscriptions still in a free trial at that time get the reset once they convert to paid. Standard seats on legacy seat-based Enterprise plans, self-serve and usage-based Enterprise plans, and HIPAA-ready Enterprise plans are excluded. Max, Ultra and Team premium seats received one to three Fable resets instead, valid until March 8, 2027. On November 10, every Pro, Max, Ultra and Team user also received one free full reset, valid until December 10, 2026."
   },
   {
     "id": "2026-10-21-claude-duet-reset",
@@ -356,10 +356,10 @@
       }
     ],
     "firstPublishedAt": "2026-10-22T10:14:17Z",
-    "revisedAt": "2026-11-10T22:13:44Z",
-    "revision": 2,
+    "revisedAt": "2026-11-15T13:51:42Z",
+    "revision": 3,
     "alertRevision": 1,
-    "notes": "Duet launched October 21, 2026. On November 10, 2026 the official article was updated: three resets on Pro, one on Max and Ultra, Ultra eligible, expiry moved from November 30 to December 15, 2026. Admission happens in waves, so many readers will not have it yet. Expiry is the stated date only; check Claude for the exact cutoff.",
+    "notes": "Claude Duet is a research preview of Claude that you message like a person. It works in the apps you have connected, sends a morning brief and updates, and is designed to ask before sending a message, making a payment, signing a document or deleting anything. It runs on Claude Opus 5.5 (you can't choose the model) on its own computer in the cloud, so it keeps working after you close the app. It is open to Pro, Max and Ultra plans with a US Claude account, by invitation from the waitlist or from a Duet user, in waves. It is not available on Team or Enterprise plans yet.\n\nWhy the resets matter: Duet draws on your plan's usage limits at the same rate as chats in Claude, including any five-hour session limit and your weekly limits, and work it does in the background, such as the morning brief and check-ins, also counts. You can reach your limits sooner than with chat alone. To make room, Anthropic adds full limit resets during the preview: three on Pro, one on Max and Ultra. Each one refills both the five-hour session and the weekly limit when you use it from Settings → Usage on the web or in Claude Desktop.\n\nHow the offer changed: when we first read the help article on October 22, 2026, it gave one reset per admitted user, expiring November 30, 2026. The November 10 update raised Pro to three, added Ultra and moved the expiry to December 15, 2026. The article gives a date only, so check Settings → Usage for the exact cutoff.\n\nUsing them well: a reset only gives back what you have already used, and your weekly limit still resets on its usual day and time. Redeem one when you have actually run out with several days left in your week, not in advance. If you also have the November 10 full reset, use it first: it expires December 10, five days before the Duet resets.\n\nNo access yet? Invitations go out in waves, and access is tied to the email address you gave on the waitlist. It has to match your Claude account and the Apple or Google account on your phone.",
     "correction": {
       "kind": "correction",
       "reason": "Anthropic updated the Claude Duet help article on November 10, 2026: Pro now gets three full limit resets and Max and Ultra one, Ultra plans are eligible, and unused resets expire December 15, 2026 instead of November 30.",
@@ -453,10 +453,10 @@
       }
     ],
     "firstPublishedAt": "2026-09-22T17:35:36.935Z",
-    "revisedAt": "2026-10-17T05:58:16Z",
-    "revision": 2,
+    "revisedAt": "2026-11-15T13:51:42Z",
+    "revision": 3,
     "alertRevision": 1,
-    "notes": "Reverified on October 17, 2026. The original @ClaudeDevs thread independently confirms Pro, Max, and Team eligibility, Settings → Usage redemption, and the October 22 use-by date. Its reset announcement supplies the exact UTC timestamp now recorded here. The exact expiry time, timezone, and restored usage windows remain account-specific or unspecified in the announcement; check Claude. This is the existing September 22 banked reset, not a new October reset. It appears once on the reset board and remains excluded from applied-reset statistics."
+    "notes": "This was the first redeemable reset recorded on this site. With the Opus 5.5 launch on September 22, 2026, Anthropic gave subscription users a rate-limit reset they could save and use when they chose. The @ClaudeDevs follow-up named Pro, Max and Team, pointed to Settings → Usage and gave October 22 as the last day, a 30-day window. The same post said Opus 5.5 became the default model for paid plans and, being priced lower than Opus 5, makes five-hour and weekly limits go 25% further.\n\nIt marked a change in how resets arrive. The twelve resets recorded from April 23 to September 4, 2026 were applied automatically to the accounts they covered. Every reset since September 22 has been one you redeem yourself: Claude Duet (October 21), the two Fable 5.2 offers (November 9) and the full reset for Pro, Max, Ultra and Team (November 10). A redeemable reset lets you choose the moment, ideally when you run out with days left in your week, but it is lost if it expires unused.\n\nVerification: reverified on October 17, 2026. The original @ClaudeDevs thread independently confirms Pro, Max and Team eligibility, Settings → Usage redemption and the October 22 use-by date, and supplies the exact UTC timestamp recorded here. The exact expiry time, timezone and restored usage windows were account-specific or unspecified in the announcement. This entry appears once on the reset board and is excluded from applied-reset statistics."
   },
   {
     "id": "2026-09-04-max-weekly",

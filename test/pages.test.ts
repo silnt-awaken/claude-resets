@@ -133,6 +133,10 @@ describe('pages', () => {
       const html = await (await request(path)).text();
       expect(html, path).toContain('<meta name="robots" content="noindex,follow"');
     }
+    // Editor notes keep their paragraphs.
+    const notes = (await (await request('/resets/2026-11-10-full-reset-pro-max-ultra-team')).text()).split('<h2>Notes</h2>')[1]!.split('</section>')[0]!;
+    expect(notes.match(/<p>/g)!.length).toBeGreaterThan(1);
+    expect(notes).not.toContain('\n\n');
     for (const path of ['/resets/2026-09-22-opus-5-5-reset', '/ko/resets/2026-11-10-full-reset-pro-max-ultra-team', '/tools']) {
       const html = await (await request(path)).text();
       expect(html, path).toContain('<meta name="robots" content="index,follow,max-image-preview:large"');

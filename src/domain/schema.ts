@@ -83,7 +83,8 @@ export const resetEventSchema = z
     alertRevision: z.number().int().min(1),
     correction: z.object({ kind: z.enum(['correction', 'retraction']), reason: z.string().min(1).max(1000), at: isoDateTime }).optional(),
     relatedEventIds: z.array(z.string()).optional(),
-    notes: z.string().max(2000).optional(),
+    // Editor's original context; blank lines separate paragraphs on the reset page.
+    notes: z.string().max(4000).optional(),
   })
   .superRefine((e, ctx) => {
     if (e.resetOffer && (e.kind !== 'credit' || e.allocation !== 'subscription_usage'))
