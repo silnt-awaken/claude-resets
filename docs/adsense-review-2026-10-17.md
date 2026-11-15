@@ -24,3 +24,14 @@ The account's site detail reported **Needs attention / Low value content**, last
 Run `npm run check` and `node scripts/verify-reader-tools.mjs` against local development. The browser script checks actual form navigation, later timestamp selection, past dates, opt-in storage, reload/clear behavior, no-JavaScript fallback, 360/390/768/1440 widths and dark mode. Screenshots remain under ignored `outputs/reader-tools/`. It blocks third-party requests to avoid test advertising impressions.
 
 Deploy silently with `node node_modules/tsx/dist/cli.mjs scripts/deploy.ts --no-announcement` (or equivalent `npx tsx`), verify the reported Worker version against `/api/v1/build` and verify new public routes/assets before resubmitting in AdSense. Approval remains Google's decision; deployment is not approval. Do not repeatedly resubmit while review is pending.
+
+## Follow-up — November 15, 2026
+
+The re-review after the changes above came back **Needs attention / Low value content** on November 3, 2026. The message now also asks for a consistent web presence and sustained genuine user interest. Ads.txt shows "Not found" in AdSense even though `https://clauderesets.com/ads.txt` and the `www` copy serve the correct line; AdSense typically reports that until a site is approved.
+
+Changes:
+
+- The paid-entry reader draw (goal card, `goal.js`, wallet settings) was removed from the homepage and every page except the ad-free `/goal`. A random draw with a paid entry is lottery-like content and should not sit next to ads.
+- Reset pages that only restate the source announcement (no editor `notes`) are now `noindex,follow` and are left out of the sitemap in all five locales. On this date that covered 12 short usage-reset pages, or 60 URLs. `/support` (a tip link) got the same treatment. The sitemap went from 132 to 67 URLs. The pages stay public and linked from the archive.
+
+Before requesting another review: expand the main reset pages with original context, keep adding new resets promptly, and give the changes a few weeks to be recrawled while user interest builds. Don't resubmit repeatedly.

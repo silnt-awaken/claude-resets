@@ -187,7 +187,7 @@ describe('goal configuration', () => {
     expect(body.round).toBeNull();
     expect(body.pool.wallet).toBeNull();
     expect(body.progress).toBe(0);
-    const html = await (await request('/')).text();
+    const html = await (await request('/goal')).text();
     expect(html).toContain('Not open yet');
     expect(html).not.toContain('data-role="goal-contribute"');
     expect(html).not.toContain('src="/goal.js"');
@@ -295,8 +295,8 @@ describe('rounds', () => {
     const again = await syncContributions(live(), rpc, now);
     expect(again).toMatchObject({ scanned: 0, recorded: 0 }); // cursor advanced; nothing double counted
 
-    // The page shows the sheet and the Phantom fallback while the round is open.
-    const html = await (await request('/', {}, LIVE)).text();
+    // The goal page shows the sheet and the Phantom fallback while the round is open.
+    const html = await (await request('/goal', {}, LIVE)).text();
     expect(html).toContain('data-role="goal-contribute"');
     expect(html).toContain('id="goal-sheet"');
     expect(html).toContain('data-role="fallback"');
@@ -308,7 +308,7 @@ describe('rounds', () => {
     expect(html).toMatch(/Contributors <span data-role="goal-entries">1<\/span>/);
     expect(html).not.toContain('USDG');
     expect(html).not.toContain('Robinhood');
-    expect((await request('/', {}, LIVE)).headers.get('content-security-policy')).toContain("connect-src 'self';");
+    expect((await request('/goal', {}, LIVE)).headers.get('content-security-policy')).toContain("connect-src 'self';");
 
     // C pushes the round over the target → frozen with a draw slot about a minute ahead.
     c.txs.push({ signature: sig(15), slot: 1030, from: C, units: 150_000_000n });
@@ -319,7 +319,7 @@ describe('rounds', () => {
     expect(frozen.status).toBe('frozen');
     expect(frozen.freeze_slot).toBe(1040);
     expect(frozen.draw_slot).toBe(1040 + SOLANA.drawLeadSlots);
-    const frozenHtml = await (await request('/', {}, LIVE)).text();
+    const frozenHtml = await (await request('/goal', {}, LIVE)).text();
     expect(frozenHtml).toContain('Entries closed');
     expect(frozenHtml).not.toContain('data-role="goal-contribute"');
     const closedTx = await json<{ code: string }>('/api/v1/goal/tx', { method: 'POST', body: JSON.stringify({ from: A, amount: 5 }), headers: { 'content-type': 'application/json' } }, LIVE);
@@ -377,8 +377,8 @@ describe('rounds', () => {
     const s2 = await goalStatus(live(), new Date(now.getTime() + 300_000));
     expect(s2.round).toMatchObject({ id: r2.id, status: 'open', raised_usd: 2, contributors: 1 });
     expect(s2.past_rounds[0]).toMatchObject({ id: drawn.id, status: 'paid', raised_usd: 205.4, winner_wallet: C, payout_tx: sig(99) });
-    const home = await (await request('/', {}, LIVE)).text();
-    expect(home).toContain('$2 raised of $200');
+    const goalPage = await (await request('/goal', {}, LIVE)).text();
+    expect(goalPage).toContain('$2 raised of $200');
   });
 
   it('keeps the cursor on the last processed signature when the RPC fails mid-scan, and reports stale', async () => {
@@ -447,7 +447,7 @@ describe('contribution endpoints', () => {
     expect(status.site_owner_wallet).toBe(A);
     expect(status.round?.contributors).toBe(2);
     expect(status.contributor_list).toEqual([{ wallet: A, usdc: 1 }, { wallet: B, usdc: 1 }]);
-    for (const path of ['/', '/goal', '/ja/goal']) {
+    for (const path of ['/goal', '/ja/goal']) {
       const html = await (await request(path, {}, ownerEnv)).text();
       expect(html.match(/data-role="site-owner-badge"/g)).toHaveLength(2);
       expect(html).toContain(path.startsWith('/ja') ? 'サイト運営者' : 'Site owner');
@@ -458,12 +458,26 @@ describe('contribution endpoints', () => {
   });
   it('does not cache live goal data or pages containing donation figures', async () => {
     await openRound(db(), 'fresh figures', 200, new Date());
-    for (const path of ['/api/v1/goal', '/', '/goal']) {
+    for (const path of ['/api/v1/goal', '/goal']) {
       const response = await request(path, {}, LIVE);
       expect(response.headers.get('cache-control')).toBe('no-store');
     }
   });
-  it('shows real contributors on the homepage and goal page, aggregating wallets and excluding ineligible entries', async () => {
+  it('keeps the reader draw off the homepage and every page except /goal, even while a round is open', async () => {
+    await openRound(db(), 'homepage check', 200, new Date());
+    for (const path of ['/', '/ko', '/perks', '/resets/2026-09-22-opus-5-5-reset']) {
+      const response = await request(path, {}, LIVE);
+      const html = await response.text();
+      expect(html, path).not.toContain('id="goal-heading"');
+      expect(html, path).not.toContain('data-role="goal-contribute"');
+      expect(html, path).not.toContain('src="/goal.js"');
+      expect(html, path).not.toContain('data-goal-wallet');
+      expect(html, path).not.toContain('raised of $200');
+    }
+    expect((await request('/', {}, LIVE)).headers.get('cache-control')).not.toBe('no-store');
+    expect(await (await request('/goal', {}, LIVE)).text()).toContain('src="/goal.js"');
+  });
+  it('shows real contributors on the goal page, aggregating wallets and excluding ineligible entries', async () => {
     const round = await openRound(db(), 'reader goal', 200, new Date());
     for (const [i, wallet, units] of [[60, A, 1_000_000], [61, A, 1_500_000], [62, B, 500_000], [63, WALLET, 5_000_000]] as const) {
       await db().prepare('INSERT INTO goal_contributions (signature, round_id, wallet, amount_units, slot, block_time, created_at) VALUES (?1, ?2, ?3, ?4, ?5, NULL, ?6)').bind(sig(i), round.id, wallet, units, i, new Date().toISOString()).run();
@@ -475,8 +489,8 @@ describe('contribution endpoints', () => {
     expect(status.recent_contributions).toHaveLength(4);
     expect(status.recent_contributions.map((entry) => entry.signature)).toEqual([sig(63), sig(62), sig(61), sig(60)]);
     expect(status.recent_contributions[0]).toMatchObject({ sent_at: null, recorded_at: expect.any(String) });
-    for (const path of ['/', '/goal']) {
-      const html = await (await request(path, {}, LIVE)).text();
+    {
+      const html = await (await request('/goal', {}, LIVE)).text();
       const list = html.split('data-role="goal-contributors"')[1]!.split('</ul>')[0]!;
       expect(list).toContain(`/account/${A}`);
       expect(list).toContain('$2.50');
@@ -490,8 +504,6 @@ describe('contribution endpoints', () => {
       expect(html).toContain('One entry per wallet. Giving more does not improve your chance.');
       expect(html.replace(/<script[\s\S]*?<\/script>/g, '')).not.toContain('{target}');
     }
-    const home = await (await request('/', {}, LIVE)).text();
-    expect(home.indexOf('id="log-heading"')).toBeLessThan(home.indexOf('id="goal-heading"'));
   });
 
   it('builds a transfer for a wallet that holds USDC and SOL, and refuses otherwise', async () => {

@@ -192,7 +192,7 @@ export const GoalPage: FC<{ ctx: PageContext; status: GoalStatus }> = ({ ctx, st
   const round = status.round;
   const target = round?.target_usd ?? status.target_usd;
   return (
-    <Layout ctx={ctx} title={`${t.goal.heading} | ${cfg.siteName}`} description="Readers contribute toward a $200 goal. One contributor receives the money to put toward a month of Claude Max.">
+    <Layout ctx={ctx} title={`${t.goal.heading} | ${cfg.siteName}`} description="Readers contribute toward a $200 goal. One contributor receives the money to put toward a month of Claude Max." goal>
       <h1 class="page-title">{t.goal.heading}</h1>
       {locale !== 'en' ? (
         <p class="notice" style="margin-top:12px">

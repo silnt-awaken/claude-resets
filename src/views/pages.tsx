@@ -1,5 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { ResetEvent, SourceAccount } from '../domain/types';
+import { isSearchIndexed } from '../domain/content';
 import { formatDate, formatUtcDateTime, interpolate, localizePath } from '../i18n';
 import { AbsoluteTime, Avatar, BegTotal, RelativeTime, ScopeChips, SourceCard, localizedSummary, localizedTitle, planChipLabel } from './components';
 import { ArrowIcon, CupIcon } from './icons';
@@ -92,7 +93,7 @@ export const SourcesPage: FC<{ ctx: PageContext }> = ({ ctx }) => {
 export const SupportPage: FC<{ ctx: PageContext }> = ({ ctx }) => {
   const { t, cfg } = ctx;
   return (
-    <Layout ctx={ctx} title={`${t.support.pageTitle} | ${cfg.siteName}`} description={t.support.description}>
+    <Layout ctx={ctx} title={`${t.support.pageTitle} | ${cfg.siteName}`} description={t.support.description} noindex>
       <h1 class="page-title">{t.support.pageTitle}</h1>
       <div class="section card card--rose support-card">
         <div>
@@ -230,7 +231,7 @@ export const ResetPage: FC<{ ctx: PageContext; e: ResetEvent; related: ResetEven
   const title = localizedTitle(e, locale);
   const summary = localizedSummary(e, locale);
   return (
-    <Layout ctx={ctx} title={`${title} | ${cfg.siteName}`} description={summary}>
+    <Layout ctx={ctx} title={`${title} | ${cfg.siteName}`} description={summary} noindex={!isSearchIndexed(e)}>
       <p class="section" style="margin-top:20px">
         <a href={localizePath(locale, '/')}>← {t.reset.back}</a>
       </p>

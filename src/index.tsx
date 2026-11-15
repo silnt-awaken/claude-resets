@@ -155,14 +155,10 @@ page('/', async (c, locale) => {
     begCount: begs.count,
     begEventId: begs.eventId,
     begTotals: begs.totals,
-    goal: await goalStatus(c.env, ctx.now),
   };
   const html = (<HomePage ctx={ctx} model={model} />).toString();
   const minute = Math.floor(ctx.now.getTime() / 60_000);
-  const goalSeed = model.goal.round ? `${model.goal.round.status}:${model.goal.round.raised_usd}:${model.goal.round.contributions}` : 'none';
-  const response = htmlPage(c, ctx, html, `home:${locale}:${content.revision}:${query}:${minute}:${JSON.stringify(model.begTotals)}:${goalSeed}`, model.goal.enabled ? 0 : 60);
-  if (model.goal.enabled) response.headers.set('cache-control', 'no-store');
-  return response;
+  return htmlPage(c, ctx, html, `home:${locale}:${content.revision}:${query}:${minute}:${JSON.stringify(model.begTotals)}`, 60);
 });
 
 page('/tools', (c, locale) => {

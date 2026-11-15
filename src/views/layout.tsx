@@ -44,10 +44,13 @@ interface LayoutProps {
   children?: unknown;
   ogImage?: boolean;
   englishOnly?: boolean;
+  /** Load the contribution sheet script and wallet settings (only /goal renders the goal card). */
+  goal?: boolean;
 }
 
-export const Layout: FC<LayoutProps> = ({ ctx, title, description, noindex, sponsors = 'none', children, englishOnly = false }) => {
+export const Layout: FC<LayoutProps> = ({ ctx, title, description, noindex, sponsors = 'none', children, englishOnly = false, goal = false }) => {
   const { t, locale, cfg } = ctx;
+  const goalScripts = goal && cfg.goal.live;
   const canonical = absoluteUrl(ctx, locale);
   const active = sponsors === 'rails' ? activeSponsors(ctx.content.sponsors, ctx.now) : [];
   const left = active.filter((_, i) => i % 2 === 0);
@@ -101,9 +104,9 @@ export const Layout: FC<LayoutProps> = ({ ctx, title, description, noindex, spon
         data-push-key={cfg.browserAlerts.publicKey ?? ''}
         data-push-enabled={cfg.browserAlerts.enabled ? 'true' : 'false'}
         data-cooldown-hours={String(cfg.reactionCooldownHours)}
-        data-goal-wallet={cfg.goal.live ? (cfg.goal.wallet ?? '') : ''}
-        data-goal-explorer={cfg.goal.explorerUrl}
-        data-goal-min="1"
+        data-goal-wallet={goalScripts ? (cfg.goal.wallet ?? '') : undefined}
+        data-goal-explorer={goalScripts ? cfg.goal.explorerUrl : undefined}
+        data-goal-min={goalScripts ? '1' : undefined}
       >
         <a class="skip-link" href="#main">
           {t.nav.skip}
@@ -115,9 +118,9 @@ export const Layout: FC<LayoutProps> = ({ ctx, title, description, noindex, spon
           <SiteFooter ctx={ctx} englishOnly={englishOnly} />
         </div>
         {showSponsors ? <SponsorDialog ctx={ctx} /> : null}
-        {cfg.goal.live ? <GoalStrings ctx={ctx} /> : null}
+        {goalScripts ? <GoalStrings ctx={ctx} /> : null}
         <script src="/app.js" defer nonce={ctx.nonce ?? undefined}></script>
-        {cfg.goal.live ? <script src="/goal.js" defer nonce={ctx.nonce ?? undefined}></script> : null}
+        {goalScripts ? <script src="/goal.js" defer nonce={ctx.nonce ?? undefined}></script> : null}
       </body>
     </html>
   );

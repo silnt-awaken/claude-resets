@@ -123,8 +123,20 @@ describe('pages', () => {
     expect(robots).toContain('Sitemap: https://example.test/sitemap.xml');
     const sitemap = await (await request('/sitemap.xml', {}, { SITE_URL: 'https://example.test' })).text();
     expect(sitemap).toContain('https://example.test/zh-CN/sources');
-    expect(sitemap).toContain('https://example.test/resets/2026-09-04-max-weekly');
+    expect(sitemap).toContain('https://example.test/resets/2026-09-22-opus-5-5-reset');
+    expect(sitemap).toContain('https://example.test/ko/resets/2026-09-22-opus-5-5-reset');
     expect(sitemap).not.toContain('claude-resets.com');
+    // Thin pages (no editor notes) and the tip page are noindex and left out of the sitemap, in every locale.
+    expect(sitemap).not.toContain('/resets/2026-09-04-max-weekly');
+    expect(sitemap).not.toContain('/support');
+    for (const path of ['/resets/2026-09-04-max-weekly', '/ja/resets/2026-09-04-max-weekly', '/support']) {
+      const html = await (await request(path)).text();
+      expect(html, path).toContain('<meta name="robots" content="noindex,follow"');
+    }
+    for (const path of ['/resets/2026-09-22-opus-5-5-reset', '/ko/resets/2026-11-10-full-reset-pro-max-ultra-team', '/tools']) {
+      const html = await (await request(path)).text();
+      expect(html, path).toContain('<meta name="robots" content="index,follow,max-image-preview:large"');
+    }
     const home = await (await request('/', {}, { SITE_URL: 'https://example.test' })).text();
     expect(home).toContain('<link rel="canonical" href="https://example.test/"');
     expect(home).toContain('hreflang="ko" href="https://example.test/ko"');

@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { loadContent, publishedEvents } from '../domain/content';
+import { isSearchIndexed, loadContent, publishedEvents } from '../domain/content';
 import { siteConfig, type Env } from '../env';
 import { LOCALES, localizePath } from '../i18n';
 
@@ -15,7 +15,8 @@ meta.get('/robots.txt', (c) => {
 meta.get('/sitemap.xml', (c) => {
   const cfg = siteConfig(c.env);
   const content = loadContent();
-  const pages = ['/', '/perks', '/sources', '/about', '/support', '/privacy', '/tools', '/reset-history'];
+  // /support (a tip link) and thin reset pages are noindex, so they stay out of the sitemap.
+  const pages = ['/', '/perks', '/sources', '/about', '/privacy', '/tools', '/reset-history'];
   const urls: string[] = [];
   const entry = (path: string, lastmod?: string) => {
     const alternates = LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${cfg.siteUrl}${localizePath(l, path)}" />`).join('\n');
@@ -24,7 +25,7 @@ meta.get('/sitemap.xml', (c) => {
     }
   };
   for (const p of pages) entry(p);
-  for (const e of publishedEvents(content.events)) entry(`/resets/${e.id}`, e.revisedAt);
+  for (const e of publishedEvents(content.events).filter(isSearchIndexed)) entry(`/resets/${e.id}`, e.revisedAt);
   urls.push(`  <url>\n    <loc>${cfg.siteUrl}/api/docs</loc>\n  </url>`);
   urls.push(`  <url>\n    <loc>${cfg.siteUrl}/mcp/docs</loc>\n  </url>`);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;

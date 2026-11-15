@@ -39,6 +39,8 @@ Other commands: `npm run goal:round -- tick` (run a cron step now), `cancel --no
 
 ## Contribution flow in the browser
 
+The goal card, `public/goal.js` and the wallet settings on `<body>` render only on `/goal`, which never carries ads. Since November 15, 2026, the homepage no longer shows the card: a paid-entry random draw next to ads is an AdSense policy risk (see `docs/adsense-review-2026-10-17.md`).
+
 `public/goal.js`, Phantom only. Two paths, chosen at the pay tap:
 
 **Injected provider** (the browser extension on desktop, or the Phantom app's own in-app browser):

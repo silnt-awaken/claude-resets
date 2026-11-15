@@ -82,6 +82,15 @@ export function publishedEvents(events: ResetEvent[]): ResetEvent[] {
   return events.filter((e) => e.editorialStatus === 'published');
 }
 
+/**
+ * Whether a reset page should be offered to search engines. A page that only restates the source announcement
+ * is thin content (AdSense "Low value content", Nov 2026), so it is served with noindex and left out of the
+ * sitemap until an editor adds notes with original context. The page itself stays public and linked.
+ */
+export function isSearchIndexed(e: ResetEvent): boolean {
+  return !!e.notes?.trim();
+}
+
 /** Events that count as resets: published, verified, confirmed, discretionary usage resets. */
 export function isQualifyingReset(e: ResetEvent): boolean {
   return (

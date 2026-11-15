@@ -7,8 +7,6 @@ import { formatDate, formatNumber, formatRelativeDays, formatUtcDateTime, interp
 import { AbsoluteTime, BegTotal, LogItem, RelativeTime, ScopeChips, StatusChips, SourceCard, localizedSummary, localizedTitle, primarySource } from './components';
 import { ArrowIcon, BellIcon, CupIcon, DownIcon, RssIcon, SendIcon, UpIcon } from './icons';
 import { Layout, type PageContext } from './layout';
-import { GoalCard } from './goal';
-import type { GoalStatus } from '../routes/goal';
 import { PerkFlag, PerksSection } from './perks';
 import { AdSlot } from './ads';
 import { NoticeStrip } from './notices';
@@ -34,7 +32,6 @@ export interface HomeModel {
   begCount: number | null;
   begEventId: string | null;
   begTotals: Record<string, number>;
-  goal: GoalStatus;
 }
 
 const INITIAL_VISIBLE = 3;
@@ -89,7 +86,7 @@ export const HomePage: FC<{ ctx: PageContext; model: HomeModel }> = ({ ctx, mode
 
       <Archive ctx={ctx} model={model} />
 
-      <GoalCard ctx={ctx} status={model.goal} />
+      {/* The paid-entry reader draw lives only on /goal (ad-free); see docs/adsense-review-2026-10-17.md. */}
       <PerksSection ctx={ctx} perks={model.perks} />
 
       {model.withdrawn.length > 0 ? (
