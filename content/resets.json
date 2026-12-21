@@ -1,5 +1,87 @@
 [
   {
+    "id": "2026-12-21-holiday-reset-2x-usage",
+    "kind": "credit",
+    "editorialStatus": "published",
+    "verificationStatus": "verified",
+    "eventStatus": "confirmed",
+    "title": "Holiday offer: one free limit reset to use by December 24, plus 2x usage until January 3",
+    "summary": "Anthropic's Holiday 2026 promotion gives paid plans one limit reset and doubled usage. The reset clears five-hour and weekly usage, including Fable's, and must be used from Settings → Usage by December 24, 2026 at 11:59 PM PT (December 25, 2:59 AM ET). Separately, from December 21 at 11:00 AM PT to January 3, 2027 at 4:00 PM PT, usage counts half as much toward five-hour and weekly limits, automatically. It covers Pro, Max, Ultra, Team and seat-based Enterprise; Free plans are excluded.",
+    "originalLanguage": "en",
+    "translations": {
+      "zh-CN": {
+        "title": "节日优惠：1 次免费额度重置（须在 12 月 24 日前使用），外加 2 倍用量至 1 月 3 日",
+        "summary": "Anthropic 的 2026 节日活动为付费套餐提供 1 次额度重置和双倍用量。重置会清空 5 小时和每周用量（包括 Fable 的用量），须在 2026 年 12 月 24 日太平洋时间晚上 11:59 前（北京时间 12 月 25 日下午 3:59）在「设置 → 使用情况」中使用。另外，从 12 月 21 日太平洋时间上午 11:00 到 2027 年 1 月 3 日下午 4:00，用量计入 5 小时和每周额度时自动减半。适用于 Pro、Max、Ultra、Team 和按席位计费的 Enterprise；免费套餐不在其列。",
+        "notes": "与本站此前记录的可兑换重置不同，这一次还附带用量倍增。两部分的运作方式不同。2 倍用量是自动的：从 12 月 21 日太平洋时间上午 11:00 到 2027 年 1 月 3 日下午 4:00，你在网页版、桌面版、移动版 Claude 以及 Claude Code 中的所有使用，计入 5 小时额度和每周额度时都只算一半。活动开始时不会清空任何用量：之前累积的用量仍留在进度条上，只是从那时起以一半的速度增长。重置则需要你自己操作，而且有效期很短：不到四天，而 11 月 10 日的完整重置有 30 天。\n\n何时使用：重置会清空你已用掉的用量，但原定的重置时间不变，因此在每周额度用完而距离自动恢复还有好几天时最划算。活动期间，恢复后的额度也能撑大约两倍的时间，因为消耗速度减半。有效期这么短，没有必要留着不用。如果到太平洋时间 12 月 24 日晚上还没有触及上限，直接兑换也能拿回这一周已经用掉的部分；唯一几乎没有收益的情况是每周额度马上就要自动恢复。重置一经使用便无法撤销。\n\n谁能获得：2 倍用量面向在 12 月 21 日太平洋时间上午 10:00 前创建的 Pro、Max 和 Ultra 账户（即使在活动期间才订阅），以及组织在此之前创建的 Team 和按席位计费的 Enterprise 席位。重置的条件更严：你的套餐或席位必须在该时间点之前开始。免费套餐、按用量计费的 Enterprise 套餐、启用 HIPAA 的组织，以及面向政府机构、公立学校和公立大学的 Enterprise 套餐不在其列。兑换方法：在网页版、桌面版或移动版中打开「设置 → 使用情况」。帮助文章说明，如果开启了用量额度（usage credits），达到上限时可能不会提示重置，但仍可在「设置 → 使用情况」中使用。降级到更小的套餐、转入或转出 Team 套餐，或取消后重新购买，都可能失去这次重置。\n\n2 倍用量不包括：API、用量额度，以及通过 Amazon Bedrock、Google Cloud 或 Microsoft Foundry 使用的 Claude。Fable 用量只有在 Max、Ultra 和高级席位上才减半；在 Pro 和标准席位上，Fable 使用的是用量额度，不受本次活动影响。已验证的 Ultra 账户没有 5 小时额度，因此两项优惠都作用于每周额度。截止时间：重置在 12 月 24 日太平洋时间晚上 11:59 到期，即 12 月 25 日 UTC 07:59，北京和台北时间 15:59，首尔和东京时间 16:59。2 倍用量在 2027 年 1 月 3 日太平洋时间下午 4:00 结束，即 1 月 4 日 UTC 00:00，北京和台北时间 08:00，首尔和东京时间 09:00。Anthropic 表示可能提前更改或结束活动。同一篇帮助文章还介绍了部分 Max 和 Ultra 订阅者可获得的额外访客通行证，以及 Claude Code 贴纸包。"
+      },
+      "zh-TW": {
+        "title": "節日優惠：1 次免費額度重置（須於 12 月 24 日前使用），外加 2 倍用量至 1 月 3 日",
+        "summary": "Anthropic 的 2026 節日活動為付費方案提供 1 次額度重置與雙倍用量。重置會清空 5 小時與每週用量（包含 Fable 的用量），須於 2026 年 12 月 24 日太平洋時間晚上 11:59 前（台北時間 12 月 25 日下午 3:59）在「設定 → 使用情況」中使用。另外，從 12 月 21 日太平洋時間上午 11:00 到 2027 年 1 月 3 日下午 4:00，用量計入 5 小時與每週額度時自動減半。適用於 Pro、Max、Ultra、Team 與按席位計費的 Enterprise；免費方案不在其列。",
+        "notes": "與本站先前記錄的可兌換重置不同，這一次還附帶用量加倍。兩部分的運作方式不同。2 倍用量是自動的：從 12 月 21 日太平洋時間上午 11:00 到 2027 年 1 月 3 日下午 4:00，你在網頁版、桌面版、行動版 Claude 以及 Claude Code 中的所有使用，計入 5 小時額度與每週額度時都只算一半。活動開始時不會清空任何用量：先前累積的用量仍留在進度條上，只是從那時起以一半的速度增加。重置則需要你自己操作，而且有效期很短：不到四天，而 11 月 10 日的完整重置有 30 天。\n\n何時使用：重置會清空你已用掉的用量，但原定的重置時間不變，因此在每週額度用完而距離自動恢復還有好幾天時最划算。活動期間，恢復後的額度也能撐大約兩倍的時間，因為消耗速度減半。有效期這麼短，沒有必要留著不用。如果到太平洋時間 12 月 24 日晚上還沒有碰到上限，直接兌換也能拿回這一週已經用掉的部分；唯一幾乎沒有收益的情況是每週額度馬上就要自動恢復。重置一經使用便無法撤銷。\n\n誰能獲得：2 倍用量適用於在 12 月 21 日太平洋時間上午 10:00 前建立的 Pro、Max 與 Ultra 帳戶（即使在活動期間才訂閱），以及組織在此之前建立的 Team 與按席位計費的 Enterprise 席位。重置的條件更嚴：你的方案或席位必須在該時間點之前開始。免費方案、按用量計費的 Enterprise 方案、啟用 HIPAA 的組織，以及提供給政府機關、公立學校與公立大學的 Enterprise 方案不在其列。兌換方法：在網頁版、桌面版或行動版中開啟「設定 → 使用情況」。說明文章指出，如果開啟了用量額度（usage credits），達到上限時可能不會提示重置，但仍可在「設定 → 使用情況」中使用。降級到較小的方案、轉入或轉出 Team 方案，或取消後重新購買，都可能失去這次重置。\n\n2 倍用量不包含：API、用量額度，以及透過 Amazon Bedrock、Google Cloud 或 Microsoft Foundry 使用的 Claude。Fable 用量只有在 Max、Ultra 與進階席位上才減半；在 Pro 與標準席位上，Fable 使用的是用量額度，不受本次活動影響。已驗證的 Ultra 帳戶沒有 5 小時額度，因此兩項優惠都作用於每週額度。截止時間：重置於 12 月 24 日太平洋時間晚上 11:59 到期，即 12 月 25 日 UTC 07:59，台北與北京時間 15:59，首爾與東京時間 16:59。2 倍用量於 2027 年 1 月 3 日太平洋時間下午 4:00 結束，即 1 月 4 日 UTC 00:00，台北與北京時間 08:00，首爾與東京時間 09:00。Anthropic 表示可能提前變更或結束活動。同一篇說明文章還介紹了部分 Max 與 Ultra 訂閱者可獲得的額外訪客通行證，以及 Claude Code 貼紙包。"
+      },
+      "ja": {
+        "title": "ホリデー特典：無料の上限リセット1回（12月24日まで）と、1月3日までの使用量2倍",
+        "summary": "Anthropic の 2026 年ホリデープロモーションで、有料プランに上限リセット1回と使用量2倍が提供されました。リセットは5時間上限と週間上限の使用量（Fable の分を含む）をクリアするもので、2026年12月24日午後11時59分（太平洋時間、日本時間では12月25日午後4時59分）までに「設定 → 使用状況」から使う必要があります。これとは別に、12月21日午前11時から2027年1月3日午後4時（太平洋時間）まで、使用量は5時間上限と週間上限に対して自動的に半分としてカウントされます。対象は Pro・Max・Ultra・Team とシートベースの Enterprise で、無料プランは対象外です。",
+        "notes": "これまで本サイトが記録してきた「自分で使う」タイプのリセットと違い、今回は使用量の倍率が付いています。2つの仕組みは別物です。2倍は自動で適用されます。12月21日午前11時から2027年1月3日午後4時（太平洋時間）まで、ウェブ版・デスクトップ版・モバイル版の Claude と Claude Code での利用は、5時間上限と週間上限に対して半分としてカウントされます。開始時に使用量がクリアされたわけではありません。それまでに積み上がった使用量はバーに残り、そこから半分の速さで増えていくだけです。リセットのほうは自分で操作する必要があり、期間も短めです。11月10日のフルリセットが30日間使えたのに対し、今回は4日足らずです。\n\n使いどき：リセットはすでに使った分をクリアしますが、いつものリセット時刻は変わりません。そのため、週の残りが数日あるうちに週間上限に達したときが最も価値があります。期間中は消費が半分の速さになるので、戻った上限もおよそ2倍長持ちします。期間がこれだけ短いと、取っておく理由はほとんどありません。太平洋時間の12月24日夜までに上限に達していなくても、使えばその週に消費した分は戻ります。ほとんど意味がないのは、週間上限がまもなく自動でリセットされる場合だけです。一度使ったリセットは取り消せません。\n\n対象者：2倍は、12月21日午前10時（太平洋時間）より前に作成された Pro・Max・Ultra アカウント（期間中に契約した場合も含む）と、それより前に作成された組織の Team・シートベース Enterprise のシートが対象です。リセットの条件はより厳しく、プランまたはシートがその時刻より前に始まっている必要があります。無料プラン、従量課金の Enterprise プラン、HIPAA 対応の組織、政府機関・公立学校・公立大学向けの Enterprise プランは対象外です。使い方：ウェブ版、デスクトップ版、モバイル版で「設定 → 使用状況」を開きます。ヘルプ記事によると、使用クレジットをオンにしている場合は上限到達時にリセットが案内されないことがありますが、「設定 → 使用状況」からは使えます。小さいプランへの変更、Team プランへの移行や Team プランからの移行、解約して再購入した場合は、リセットを失う可能性があります。\n\n2倍の対象外：API、使用クレジット、Amazon Bedrock・Google Cloud・Microsoft Foundry 経由の Claude。Fable の使用量が半分になるのは Max・Ultra・プレミアムシートだけで、Pro と標準シートでは Fable は使用クレジットで動くため、今回の特典の対象外です。認証済みの Ultra アカウントには5時間上限がないため、どちらの特典も週間上限に適用されます。期限：リセットは12月24日午後11時59分（太平洋時間）まで。UTC では12月25日7時59分、日本時間・韓国時間では16時59分、台北・北京時間では15時59分です。2倍は2027年1月3日午後4時（太平洋時間）に終了します。UTC では1月4日0時、日本時間・韓国時間では9時、台北・北京時間では8時です。Anthropic は特典を早期に変更または終了する場合があるとしています。同じヘルプ記事には、一部の Max・Ultra 契約者向けの追加ゲストパスと、Claude Code のステッカーパックについても記載があります。"
+      },
+      "ko": {
+        "title": "홀리데이 혜택: 12월 24일까지 쓰는 무료 한도 초기화 1회와 1월 3일까지 사용량 2배",
+        "summary": "Anthropic의 2026 홀리데이 프로모션으로 유료 요금제에 한도 초기화 1회와 사용량 2배가 제공되었습니다. 초기화는 5시간 및 주간 사용량(Fable 사용량 포함)을 비워 주며, 2026년 12월 24일 오후 11시 59분(태평양 시간, 한국 시간 12월 25일 오후 4시 59분)까지 설정 → 사용량에서 사용해야 합니다. 이와 별도로 12월 21일 오전 11시부터 2027년 1월 3일 오후 4시(태평양 시간)까지 사용량이 5시간 및 주간 한도에 자동으로 절반만 반영됩니다. 대상은 Pro, Max, Ultra, Team 및 좌석 기반 Enterprise이며 무료 요금제는 제외됩니다.",
+        "notes": "이 사이트에 기록된 이전의 직접 사용하는 초기화와 달리, 이번에는 사용량 배수가 함께 제공됩니다. 두 혜택은 작동 방식이 다릅니다. 2배는 자동입니다. 12월 21일 오전 11시부터 2027년 1월 3일 오후 4시(태평양 시간)까지 웹, 데스크톱, 모바일 Claude와 Claude Code에서의 모든 사용이 5시간 한도와 주간 한도에 절반만 반영됩니다. 시작과 함께 사용량이 비워진 것은 아닙니다. 그전에 쌓인 사용량은 막대에 그대로 남고, 그때부터 절반 속도로 늘어날 뿐입니다. 초기화는 직접 사용해야 하며 기간도 짧습니다. 11월 10일 전체 초기화는 30일을 줬지만 이번에는 나흘이 채 되지 않습니다.\n\n언제 쓸까: 초기화는 이미 사용한 양을 비워 주지만 원래의 초기화 시간은 바뀌지 않습니다. 그래서 한 주가 며칠 남았는데 주간 한도에 도달했을 때 가장 가치가 큽니다. 행사 기간에는 소모 속도가 절반이라 회복된 한도도 약 두 배 오래 갑니다. 기간이 이렇게 짧으니 아껴 둘 이유가 거의 없습니다. 태평양 시간 12월 24일 저녁까지 한도에 도달하지 않았더라도, 그냥 사용하면 그 주에 쓴 만큼은 돌려받습니다. 거의 이득이 없는 경우는 주간 한도가 곧 자동으로 초기화될 때뿐입니다. 한 번 사용한 초기화는 되돌릴 수 없습니다.\n\n대상: 2배는 12월 21일 오전 10시(태평양 시간) 이전에 만든 Pro, Max, Ultra 계정(행사 기간 중에 구독해도 포함)과, 그 이전에 만들어진 조직의 Team 및 좌석 기반 Enterprise 좌석에 적용됩니다. 초기화는 조건이 더 까다로워서, 요금제나 좌석이 그 시점 이전에 시작되어 있어야 합니다. 무료 요금제, 사용량 기반 Enterprise 요금제, HIPAA 사용 조직, 정부 기관·공립 학교·공립 대학용 Enterprise 요금제는 제외됩니다. 사용 방법: 웹, 데스크톱 또는 모바일에서 설정 → 사용량을 여세요. 도움말에 따르면 사용 크레딧을 켜 둔 경우 한도에 도달해도 초기화가 안내되지 않을 수 있지만, 설정 → 사용량에서는 사용할 수 있습니다. 더 작은 요금제로 변경하거나, Team 요금제로 옮기거나 Team 요금제에서 나오거나, 해지 후 다시 구매하면 초기화를 잃을 수 있습니다.\n\n2배에서 제외되는 것: API, 사용 크레딧, 그리고 Amazon Bedrock, Google Cloud, Microsoft Foundry를 통한 Claude. Fable 사용량은 Max, Ultra, 프리미엄 좌석에서만 절반으로 반영됩니다. Pro와 표준 좌석에서는 Fable이 사용 크레딧으로 동작하므로 이번 혜택이 적용되지 않습니다. 인증된 Ultra 계정에는 5시간 한도가 없으므로 두 혜택 모두 주간 한도에 적용됩니다. 마감: 초기화는 12월 24일 오후 11시 59분(태평양 시간)에 만료되며, 이는 12월 25일 UTC 07시 59분, 한국·일본 시간 16시 59분, 타이베이·베이징 시간 15시 59분입니다. 2배는 2027년 1월 3일 오후 4시(태평양 시간)에 끝나며, 이는 1월 4일 UTC 0시, 한국·일본 시간 9시, 타이베이·베이징 시간 8시입니다. Anthropic은 혜택을 조기에 변경하거나 종료할 수 있다고 밝혔습니다. 같은 도움말에는 일부 Max·Ultra 구독자를 위한 추가 게스트 패스와 Claude Code 스티커 팩도 안내되어 있습니다."
+      }
+    },
+    "translationStatus": "authored",
+    "time": {
+      "precision": "date",
+      "announcedOn": "2026-12-21",
+      "dateTimezone": "America/Los_Angeles"
+    },
+    "effectiveAt": null,
+    "effectiveNote": "Applied only when the user redeems it in Claude. No automatic account reset is asserted. The 2x usage applies automatically.",
+    "resetOffer": {
+      "expiresOn": "2026-12-24"
+    },
+    "allocation": "subscription_usage",
+    "audience": {
+      "scope": "limited",
+      "statement": "Pro, Max, Ultra, Team and seat-based Enterprise plans that started before December 21, 2026 at 10:00 AM PT",
+      "plans": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "exclusions": "Free plans, usage-based Enterprise plans, HIPAA-enabled organizations, and Enterprise plans for government agencies, public schools and public universities."
+    },
+    "windows": [
+      "five_hour",
+      "weekly"
+    ],
+    "sources": [
+      {
+        "url": "https://support.claude.com/en/articles/19096155",
+        "sourceId": "anthropicai",
+        "handle": "AnthropicAI",
+        "displayName": "Anthropic",
+        "kind": "web_page",
+        "role": "original",
+        "excerpt": "The 2x applies by itself.",
+        "evidenceSummary": "The official \"Holiday 2026 usage promotion\" help article gives eligible paid plans 2x usage from December 21, 2026 at 11am PT to January 3, 2027 at 4pm PT and one limit reset to use by December 24, 2026 at 11:59pm PT, with eligibility cutoffs and exclusions.",
+        "verificationMethod": "Read the official help article on 2026-12-21: eligibility, the 2x window and coverage, the reset deadline, redemption steps and exclusions. The in-app banner seen the same day states the same offer and links to this article.",
+        "verifiedAt": "2026-12-21"
+      }
+    ],
+    "firstPublishedAt": "2026-12-21T20:37:46Z",
+    "revisedAt": "2026-12-21T20:37:46Z",
+    "revision": 1,
+    "alertRevision": 1,
+    "relatedEventIds": [
+      "2026-11-10-full-reset-pro-max-ultra-team"
+    ],
+    "notes": "Unlike the earlier redeemable resets recorded here, this one comes with a usage multiplier. The two parts work differently. The 2x is automatic: from December 21 at 11:00 AM PT until January 3, 2027 at 4:00 PM PT, everything you do in Claude on web, desktop and mobile and in Claude Code counts half as much toward your five-hour and weekly limits. Starting it did not clear anything: usage you had already built up stays on the bar and simply fills at half speed from then on. The reset is the part you have to act on, and it is short-lived: a little under four days, against the 30 days the November 10 full reset allowed.\n\nWhen to use it: a reset clears what you have used and leaves your usual reset times unchanged, so it is worth the most when you hit your weekly limit with days left before it renews. During this offer a refilled limit also lasts about twice as long, because it drains at half speed. With so short a window there is little reason to save it. If you have not hit a limit by the evening of December 24 Pacific time, redeeming it anyway still gives back whatever you have used that week; the only case where that gains almost nothing is a weekly limit that is about to renew on its own. Once used, it can't be undone.\n\nWho gets it: the 2x goes to Pro, Max and Ultra accounts created before December 21 at 10:00 AM PT, even if you subscribe during the offer, and to Team and seat-based Enterprise seats in organizations created before then. The reset is narrower: your plan or seat must have started before that cutoff. Free plans, usage-based Enterprise plans, HIPAA-enabled organizations and Enterprise plans for government agencies, public schools and public universities are excluded. To redeem, open Settings → Usage on web, desktop or mobile. The help article says the reset may not be offered when you hit a limit if you have usage credits turned on, but it is still there in Settings → Usage. Moving to a smaller plan, moving to or from a Team plan, or cancelling and buying again can lose it.\n\nWhat the 2x leaves out: the API, usage credits, and Claude through Amazon Bedrock, Google Cloud or Microsoft Foundry. Fable usage counts half only on Max, Ultra and premium seats; on Pro and standard seats Fable runs on usage credits, which the offer does not touch. Verified Ultra accounts have no five-hour limit, so both parts apply to their weekly limit. Deadlines: the reset expires December 24 at 11:59 PM PT, which is December 25 at 07:59 UTC, 16:59 in Seoul and Tokyo and 15:59 in Taipei and Beijing. The 2x ends January 3, 2027 at 4:00 PM PT, which is January 4 at 00:00 UTC, 09:00 in Seoul and Tokyo and 08:00 in Taipei and Beijing. Anthropic says it may change or end the offer early. The same help article also covers extra guest passes for some Max and Ultra subscribers and a Claude Code sticker pack."
+  },
+  {
     "id": "2026-11-10-full-reset-pro-max-ultra-team",
     "kind": "credit",
     "editorialStatus": "published",
