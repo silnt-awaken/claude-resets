@@ -141,10 +141,3 @@ export const CloseIcon: FC<IconProps> = (p) => (
     <path d="M6 6l12 12M18 6 6 18" />
   </svg>
 );
-
-export const CheckIcon: FC<IconProps> = (p) => (
-  <svg {...base(p)}>
-    {p.title ? <title>{p.title}</title> : null}
-    <path d="M5 12.5 10 17l9-10" />
-  </svg>
-);

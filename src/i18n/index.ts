@@ -19,11 +19,6 @@ export function dict(locale: Locale): Dict {
   return dictionaries[locale];
 }
 
-/** URL prefix for a locale: '' for English, '/zh-CN' etc. otherwise. */
-export function localePrefix(locale: Locale): string {
-  return locale === 'en' ? '' : `/${locale}`;
-}
-
 /** Prefix an app path ('/', '/sources', '/resets/x') with the locale segment. */
 export function localizePath(locale: Locale, path: string): string {
   const p = path.startsWith('/') ? path : `/${path}`;
@@ -92,11 +87,6 @@ export function formatUtcDateTime(iso: string, locale: Locale): string {
 export function formatDate(day: string, locale: Locale): string {
   const d = new Date(`${day}T00:00:00Z`);
   return new Intl.DateTimeFormat(intlLocale(locale), { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
-}
-
-export function formatMonthYear(year: number, month: number, locale: Locale): string {
-  const d = new Date(Date.UTC(year, month - 1, 1));
-  return new Intl.DateTimeFormat(intlLocale(locale), { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
 }
 
 /** Relative age like "5 days ago", localized. */

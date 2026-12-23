@@ -94,11 +94,6 @@ export async function raisedUnits(db: D1Database, roundId: number): Promise<bigi
   return BigInt(r?.units ?? 0);
 }
 
-export async function contributionCount(db: D1Database, roundId: number): Promise<number> {
-  const r = await db.prepare('SELECT COUNT(*) AS n FROM goal_contributions WHERE round_id = ?1').bind(roundId).first<{ n: number }>();
-  return r?.n ?? 0;
-}
-
 export interface ContributionActivity {
   signature: string;
   wallet: string;

@@ -266,7 +266,7 @@ export const ResetPage: FC<{ ctx: PageContext; e: ResetEvent; related: ResetEven
         ) : null}
       </div>
 
-      {e.resetOffer ? <ResetOfferCard ctx={ctx} e={e} detail /> : null}
+      {e.resetOffer ? <ResetOfferCard ctx={ctx} e={e} /> : null}
 
       <section class="section" aria-labelledby="scope-heading">
         <h2 id="scope-heading">{t.reset.scope}</h2>

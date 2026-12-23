@@ -9,13 +9,24 @@ import { request } from './helpers';
 
 afterEach(() => __setContentForTests(null));
 
+const translated = (text: string) => ({ 'zh-CN': { title: `zh-CN ${text}`, summary: `zh-CN ${text} summary` }, 'zh-TW': { title: `zh-TW ${text}`, summary: `zh-TW ${text} summary` }, ja: { title: `ja ${text}`, summary: `ja ${text} summary` }, ko: { title: `ko ${text}`, summary: `ko ${text} summary` } });
+
 const fixture = (extra: Partial<SiteNotice> = {}): SiteNotice => ({
-  ...siteNoticeSchema.parse(noticesJson[0]), startsAt: '2000-01-01T00:00:00Z', displayUntil: '2099-01-01T00:00:00Z', ...extra,
+  id: 'community-report', active: true, startsAt: '2000-01-01T00:00:00Z', displayUntil: '2099-01-01T00:00:00Z',
+  title: 'Community discount report', summary: 'A reader reported a discount.',
+  sourceUrl: 'https://pbs.twimg.com/media/fixture.png', actionUrl: 'https://claude.ai/settings/billing',
+  translations: translated('report'), ...extra,
+});
+
+const officialFixture = (): SiteNotice => fixture({
+  id: 'official-projects', sourceType: 'official', actionLabel: 'projects', title: 'Projects access opened', summary: 'An official announcement.',
+  sourceUrl: 'https://x.com/ClaudeDevs/status/1', actionUrl: 'https://claude.ai/code/projects/browse', guideUrl: 'https://code.claude.com/docs/en/claude-projects',
+  translations: translated('projects'),
 });
 
 describe('short notices', () => {
   it('validates translated content and rejects unsafe actions or backwards display windows', () => {
-    for (const notice of noticesJson) expect(siteNoticeSchema.safeParse(notice).success).toBe(true);
+    for (const notice of [...noticesJson, fixture(), officialFixture()]) expect(siteNoticeSchema.safeParse(notice).success).toBe(true);
     expect(siteNoticeSchema.safeParse(fixture({ actionUrl: 'https://evilclaude.ai/subscribe' })).success).toBe(false);
     expect(siteNoticeSchema.safeParse(fixture({ sourceUrl: 'javascript:alert(1)' })).success).toBe(false);
     expect(siteNoticeSchema.safeParse(fixture({ guideUrl: 'https://evilclaude.com/projects' })).success).toBe(false);
@@ -52,8 +63,8 @@ describe('short notices', () => {
   });
 
   it('labels official announcements accurately and links Projects, its guide and the source in every locale', async () => {
-    const notice = siteNoticeSchema.parse(noticesJson.find((n) => n.sourceType === 'official'));
-    __setContentForTests(snapshotFor([], { notices: [{ ...notice, startsAt: '2000-01-01T00:00:00Z', displayUntil: '2099-01-01T00:00:00Z' }] }));
+    const notice = officialFixture();
+    __setContentForTests(snapshotFor([], { notices: [notice] }));
     for (const locale of LOCALES) {
       const html = await (await request(locale === 'en' ? '/' : `/${locale}`)).text();
       const t = dict(locale).notices;
@@ -75,7 +86,7 @@ describe('short notices', () => {
 
   it('keeps notices out of perks, reset API results and announcement feeds', async () => {
     const baseline = loadContent();
-    const notices = noticesJson.map((notice) => ({ ...siteNoticeSchema.parse(notice), startsAt: '2000-01-01T00:00:00Z', displayUntil: '2099-01-01T00:00:00Z' }));
+    const notices = [fixture(), officialFixture()];
     __setContentForTests(snapshotFor(baseline.events, { sources: baseline.sources, perks: baseline.perks, notices }));
     for (const path of ['/perks', '/api/v1/status', '/feed.xml', '/feed.json']) {
       const response = await request(path);

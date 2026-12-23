@@ -3,7 +3,7 @@
 import { Hono } from 'hono';
 import type { Context } from 'hono';
 import { buildCalendar } from './domain/calendar';
-import { findEvent, loadContent, openPerks, otherAnnouncements, publishedEvents, resetBoard, sortEventsDesc, withdrawnResets } from './domain/content';
+import { findEvent, isOfferExpired, loadContent, openPerks, otherAnnouncements, publishedEvents, resetBoard, sortEventsDesc, withdrawnResets } from './domain/content';
 import { applyFilters, filtersToQuery, parseFilters } from './domain/filters';
 import { computeStatus } from './domain/service';
 import { siteConfig, type Env } from './env';
@@ -146,6 +146,7 @@ page('/', async (c, locale) => {
     filtered: board,
     stats: status.stats,
     calendar: buildCalendar(board, ctx.now, content.coverageStart),
+    offers: status.offers,
     announced: status.announced ? [status.announced] : [],
     perks: openPerks(content.perks, ctx.now),
     others: sortEventsDesc(otherAnnouncements(content.events).filter((e) => !e.resetOffer)),
@@ -211,7 +212,7 @@ page('/resets/:id', async (c, locale) => {
   const sourceById = new Map(content.sources.map((s) => [s.id, s]));
   const begs = await safeBegState(c, currentReactionEventId(content, ctx.now));
   const begCount = begs.totals[e.id];
-  return htmlPage(c, ctx, (<ResetPage ctx={ctx} e={e} related={related} sourceById={sourceById} begCount={begCount} />).toString(), `reset:${locale}:${e.id}:${content.revision}:${ctx.now.toISOString().slice(0, 10)}:${begCount}`, 60);
+  return htmlPage(c, ctx, (<ResetPage ctx={ctx} e={e} related={related} sourceById={sourceById} begCount={begCount} />).toString(), `reset:${locale}:${e.id}:${content.revision}:${ctx.now.toISOString().slice(0, 10)}:${isOfferExpired(e, ctx.now)}:${begCount}`, 60);
 });
 page('/api/docs', (c, locale) => {
   const ctx = pageContext(c, locale, '/api/docs');

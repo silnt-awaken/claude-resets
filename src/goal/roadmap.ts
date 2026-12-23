@@ -21,7 +21,7 @@ export const ROADMAP: RoadmapPhase[] = [
     items: [
       'clauderesets.com live: every publicly announced Claude usage-limit reset, verified against the original post.',
       'Sources directory, calendar and countdown, five languages, JSON API, RSS/JSON feeds, MCP server.',
-      'Perks: official Claude credits and programs (like the Claude for Startups program) with live deadlines, checked against Anthropic’s own pages.',
+      'Perks: official Claude credits and programs with live deadlines, checked against Anthropic’s own pages.',
       'Open source under MIT; every event carries its source link and revision history.',
     ],
   },
@@ -29,7 +29,7 @@ export const ROADMAP: RoadmapPhase[] = [
     id: 'goal',
     title: 'Community goal',
     when: 'September 2026',
-    status: 'now',
+    status: 'done',
     items: [
       'Readers pool USDC on Solana; one wallet is one entry, whatever the amount.',
       'Contribute with Phantom in one tap, or send USDC to the published address from any wallet.',
@@ -39,11 +39,20 @@ export const ROADMAP: RoadmapPhase[] = [
   },
   {
     id: 'alerts',
-    title: 'Faster pings',
-    when: 'Q4 2026',
+    title: 'Alerts',
+    when: 'October 2026',
+    status: 'done',
+    items: [
+      'Browser push alerts when an applied reset is published.',
+      'A Telegram community for site updates and shared reset posts.',
+    ],
+  },
+  {
+    id: 'coverage',
+    title: 'Wider coverage',
+    when: '2027',
     status: 'next',
     items: [
-      'Browser push and Telegram alerts the moment a reset is published.',
       'More watched accounts and a public review log for every source check.',
     ],
   },

@@ -366,17 +366,6 @@ export async function sendRawTransaction(fetchFn: FetchLike, url: string, bytes:
 
 export { base58Encode, base58Decode };
 
-/** "5.00 USDC" style: base units → decimal string with up to `fraction` digits. */
-export function formatUsdc(units: bigint | number, fraction = 2): string {
-  const v = BigInt(units);
-  const neg = v < 0n;
-  const a = neg ? -v : v;
-  const whole = a / 1_000_000n;
-  const rem = a % 1_000_000n;
-  const frac = fraction > 0 ? rem.toString().padStart(6, '0').slice(0, fraction).replace(/0+$/, '') : '';
-  return `${neg ? '-' : ''}${whole.toLocaleString('en-US')}${frac ? `.${frac}` : ''}`;
-}
-
 /** Shorten an address for display: 6N9a…grBv */
 export function shortAddress(a: string): string {
   return a.length > 12 ? `${a.slice(0, 4)}…${a.slice(-4)}` : a;
@@ -391,7 +380,4 @@ export async function cached<T>(key: string, ttlMs: number, load: () => Promise<
   const value = await load();
   cache.set(key, { at: now, value });
   return value;
-}
-export function __clearSolanaCache(): void {
-  cache.clear();
 }

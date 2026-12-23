@@ -116,10 +116,26 @@ export function resetBoard(events: ResetEvent[], now: Date): ResetEvent[] {
   return sortEventsDesc([...qualifyingResets(events), ...resetOffers(events).filter((e) => e.eventStatus === 'confirmed' && eventDay(e) <= day)]);
 }
 
-/** Date-only expiry: list through the stated day, without inventing a redemption deadline. */
+/** Expired at the exact cutoff when the source states one; otherwise after the stated day, without inventing a deadline. */
+export function isOfferExpired(e: ResetEvent, now: Date): boolean {
+  if (!e.resetOffer) return false;
+  if (e.resetOffer.expiresAt) return now.getTime() >= Date.parse(e.resetOffer.expiresAt);
+  return now.toISOString().slice(0, 10) > e.resetOffer.expiresOn;
+}
+
+/** Confirmed offers that can still be redeemed, newest first. */
 export function activeResetOffers(events: ResetEvent[], now: Date): ResetEvent[] {
   const day = now.toISOString().slice(0, 10);
-  return sortEventsDesc(resetOffers(events).filter((e) => e.eventStatus === 'confirmed' && eventDay(e) <= day && e.resetOffer!.expiresOn >= day));
+  return sortEventsDesc(resetOffers(events).filter((e) => e.eventStatus === 'confirmed' && eventDay(e) <= day && !isOfferExpired(e, now)));
+}
+
+function offerDeadline(e: ResetEvent): number {
+  return Date.parse(e.resetOffer!.expiresAt ?? `${e.resetOffer!.expiresOn}T23:59:59Z`);
+}
+
+/** Live offers other than the one already shown as the headline, soonest expiry first. */
+export function otherLiveOffers(offers: ResetEvent[], headlineId: string | null): ResetEvent[] {
+  return offers.filter((e) => e.id !== headlineId).sort((a, b) => offerDeadline(a) - offerDeadline(b));
 }
 
 /** Published announcements of a future reset that has not been confirmed as applied. */

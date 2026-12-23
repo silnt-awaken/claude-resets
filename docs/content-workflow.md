@@ -4,9 +4,7 @@
 
 Use `content/notices.json` for timely community reports or official feature announcements that do not qualify as a perk or reset. The homepage shows only the newest active notice in a collapsed, dismissible strip. Supply all five languages, an evidence link, and an official Claude action link. Use `sourceType: "official"` for a verified official announcement; omitted values retain the community report label. `actionLabel: "projects"` labels a Projects action, and optional `guideUrl` links to an official guide. Dismissal persists locally for that notice ID. Both server rendering and the client hide notices once `displayUntil` passes; future and inactive notices remain hidden.
 
-`displayUntil` is an editorial removal time, not the reported offer's deadline. If a deadline or eligibility is unconfirmed, say that explicitly and avoid a countdown. The October 8 discount report is removed at midnight Eastern (October 9, 04:00 UTC) to keep the homepage timely; the promotion's actual timezone remains unknown. Notices do not enter perks, reset statistics, feeds or push alerts. Run `npm run check`, then `npm run deploy`.
-
-The October 9 Projects notice cites the live @ClaudeDevs announcement and links to the Projects documentation. It distinguishes existing Pro/Max waitlist admissions from new applicants awaiting capacity. Its October 17, 04:00 UTC removal is editorial cleanup, not a beta-access deadline.
+`displayUntil` is an editorial removal time, not the reported offer's deadline. If a deadline or eligibility is unconfirmed, say that explicitly and avoid a countdown. Delete a notice from the file once it has expired; git keeps the history. Notices do not enter perks, reset statistics, feeds or push alerts. Run `npm run check`, then `npm run deploy`.
 
 Everything editorial is manual and local. Git holds the editorial inputs (`content/*.json`); the deployed Worker serves exactly the content bundled at deploy time; D1 holds the ledger of what was published and alerted so alerts never replay.
 
@@ -36,9 +34,9 @@ Nothing here talks to X programmatically: you read the post, you record the fact
 
 ### Subscriber-redeemed reset credits
 
-For a saved reset the subscriber must redeem, use `kind: credit`, `allocation: subscription_usage`, and `resetOffer: { expiresOn: "YYYY-MM-DD" }`. Set `eventStatus: confirmed` only when the offer itself is confirmed, without claiming the subscriber used it. Record evidence for the expiry separately from the public announcement when needed. Leave reset windows unspecified unless a source states them.
+For a saved reset the subscriber must redeem, use `kind: credit`, `allocation: subscription_usage`, and `resetOffer: { expiresOn: "YYYY-MM-DD", expiresAt: "<UTC instant>" }`. `expiresOn` is the date as the source states it. Add `expiresAt` whenever the source states a time and timezone, converted exactly ("December 24 at 11:59 PM PT" is `2026-12-25T07:59:00Z`); without it the offer ends at midnight UTC after the stated date, which is hours too early for a Pacific deadline. Set `eventStatus: confirmed` only when the offer itself is confirmed, without claiming the subscriber used it. Record evidence for the expiry separately from the public announcement when needed. Leave reset windows unspecified unless a source states them.
 
-These records appear as homepage offers and API/MCP `reset_offers` through their stated expiry date, and remain in RSS/JSON feeds and their detail pages afterward. They do not change the applied-reset history, calendar, or statistics and do not create an applied-reset browser alert. Publish with `--no-alert` to record the ledger silently. The displayed date has no invented cutoff time; visitors must check Claude for the actual deadline.
+The newest reset is the homepage headline, and every other offer that can still be redeemed gets its own card under it, soonest expiry first. Offers appear in API/MCP `reset_offers` until they expire, and remain in RSS/JSON feeds and their detail pages afterward. They do not change the applied-reset history, calendar, or statistics and do not create an applied-reset browser alert. Publish with `--no-alert` to record the ledger silently. An exact cutoff is shown in the reader's local time; a date-only expiry is shown as the date, with no invented cutoff time.
 
 ### Automatically applied resets
 

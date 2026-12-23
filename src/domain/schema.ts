@@ -70,7 +70,7 @@ export const resetEventSchema = z
     time: eventTimeSchema,
     effectiveAt: isoDateTime.nullable().optional(),
     effectiveNote: z.string().max(300).optional(),
-    resetOffer: z.object({ expiresOn: isoDate }).optional(),
+    resetOffer: z.object({ expiresOn: isoDate, expiresAt: isoDateTime.optional() }).optional(),
     schedule: z
       .object({ statedAt: isoDateTime.nullable(), statedWindow: z.string().max(300).nullable(), note: z.string().max(300).optional() })
       .optional(),
@@ -93,6 +93,13 @@ export const resetEventSchema = z
     const announcedDay = e.time.announcedOn ?? e.time.announcedAt?.slice(0, 10);
     if (e.resetOffer && announcedDay && e.resetOffer.expiresOn < announcedDay)
       ctx.addIssue({ code: 'custom', message: `${e.id}: reset offer expires before its announcement` });
+    if (e.resetOffer?.expiresAt) {
+      // The stated date in any timezone (UTC-12 to UTC+14) spans this range of UTC instants.
+      const day = Date.parse(`${e.resetOffer.expiresOn}T00:00:00Z`);
+      const at = Date.parse(e.resetOffer.expiresAt);
+      if (at < day - 14 * 3_600_000 || at > day + 36 * 3_600_000)
+        ctx.addIssue({ code: 'custom', message: `${e.id}: resetOffer.expiresAt does not fall on expiresOn in any timezone` });
+    }
     if (e.eventStatus === 'announced' && !e.schedule) ctx.addIssue({ code: 'custom', message: `${e.id}: announced events need a schedule (statedAt/statedWindow)` });
     if (e.schedule && !e.schedule.statedAt && !e.schedule.statedWindow) ctx.addIssue({ code: 'custom', message: `${e.id}: schedule must state a time (statedAt) or an approximate window (statedWindow)` });
     if ((e.eventStatus === 'cancelled' || e.eventStatus === 'retracted') && !e.correction) ctx.addIssue({ code: 'custom', message: `${e.id}: cancelled/retracted events need a correction with a reason` });

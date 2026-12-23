@@ -1,15 +1,17 @@
 import type { FC } from 'hono/jsx';
 import type { CalendarGrid } from '../domain/calendar';
+import { otherLiveOffers } from '../domain/content';
 import { AUDIENCE_FILTERS, WINDOW_FILTERS, filtersToQuery, isDefaultFilters, type Filters } from '../domain/filters';
 import { computeStats, formatDays, type Stats } from '../domain/stats';
 import type { Perk, ResetEvent, SourceAccount } from '../domain/types';
 import { formatDate, formatNumber, formatRelativeDays, formatUtcDateTime, interpolate, localizePath } from '../i18n';
-import { AbsoluteTime, BegTotal, LogItem, RelativeTime, ScopeChips, StatusChips, SourceCard, localizedSummary, localizedTitle, primarySource } from './components';
+import { AbsoluteTime, BegTotal, LogItem, OfferExpiryChip, RelativeTime, ScopeChips, StatusChips, SourceCard, localizedSummary, localizedTitle, primarySource } from './components';
 import { ArrowIcon, BellIcon, CupIcon, DownIcon, RssIcon, SendIcon, UpIcon } from './icons';
 import { Layout, type PageContext } from './layout';
 import { PerkFlag, PerksSection } from './perks';
 import { AdSlot } from './ads';
 import { NoticeStrip } from './notices';
+import { LiveOffers } from './reset-offer';
 import { ToolsTeaser } from './tools';
 import { ClaudeStatusCard } from './claude-status';
 
@@ -22,6 +24,8 @@ export interface HomeModel {
   filtered: ResetEvent[];
   stats: Stats;
   calendar: CalendarGrid;
+  /** Redeemable offers still open that match the filters. */
+  offers: ResetEvent[];
   announced: ResetEvent[];
   /** Official perks still open to claim, soonest deadline first. */
   perks: Perk[];
@@ -37,7 +41,9 @@ export interface HomeModel {
 const INITIAL_VISIBLE = 3;
 
 export const HomePage: FC<{ ctx: PageContext; model: HomeModel }> = ({ ctx, model }) => {
-  const { t, locale, cfg } = ctx;
+  const { t, locale, cfg, now } = ctx;
+  const latest = computeStats(model.filtered, now).latest;
+  const headlineId = latest.kind === 'exact' || latest.kind === 'date' ? latest.event.id : null;
   const clientStrings = {
     push: t.push,
     beg: t.beg,
@@ -57,7 +63,8 @@ export const HomePage: FC<{ ctx: PageContext; model: HomeModel }> = ({ ctx, mode
         <NoticeStrip ctx={ctx} />
         <PerkFlag ctx={ctx} perks={model.perks} />
         <Upcoming ctx={ctx} events={model.announced} />
-        <HeroCard ctx={ctx} model={model} />
+        <HeroCard ctx={ctx} model={model} latest={latest} />
+        <LiveOffers ctx={ctx} offers={otherLiveOffers(model.offers, headlineId)} />
       </section>
 
       <ToolsTeaser ctx={ctx} />
@@ -231,10 +238,9 @@ const Upcoming: FC<{ ctx: PageContext; events: ResetEvent[] }> = ({ ctx, events 
   );
 };
 
-const HeroCard: FC<{ ctx: PageContext; model: HomeModel }> = ({ ctx, model }) => {
+const HeroCard: FC<{ ctx: PageContext; model: HomeModel; latest: Stats['latest'] }> = ({ ctx, model, latest }) => {
   const { t, locale, cfg, now } = ctx;
   const { filters } = model;
-  const latest = computeStats(model.filtered, now).latest;
   const selectedEvent = latest.kind === 'exact' || latest.kind === 'date' ? latest.event : null;
   const active = !!selectedEvent && selectedEvent.id === model.begEventId;
   const cooldown = String(cfg.reactionCooldownHours);
@@ -314,7 +320,7 @@ const HeroCard: FC<{ ctx: PageContext; model: HomeModel }> = ({ ctx, model }) =>
       <p class="hero-summary">{e.resetOffer ? t.resetOffer.note : localizedSummary(e, locale)}</p>
       <div class="hero-meta">
         <ScopeChips e={e} t={t} hideUnknownWindow />
-        {e.resetOffer ? <span class="chip">{interpolate(now.toISOString().slice(0, 10) > e.resetOffer.expiresOn ? t.resetOffer.expired : t.resetOffer.expires, { date: formatDate(e.resetOffer.expiresOn, locale) })}</span> : null}
+        <OfferExpiryChip ctx={ctx} e={e} />
       </div>
       <p class="hero-note">
         {t.hero.source}: @{src.handle} · {src.displayName}

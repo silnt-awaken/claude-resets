@@ -1,29 +1,15 @@
 import type { FC } from 'hono/jsx';
 import { closedPerks, openPerks } from '../domain/content';
 import type { Locale, Perk, PerkText } from '../domain/types';
-import { formatDate, formatUntil, formatUtcDateTime, interpolate, localizePath } from '../i18n';
+import { formatDate, formatUntil, interpolate, localizePath } from '../i18n';
 import { AdSlot } from './ads';
+import { AtTime } from './components';
 import { ArrowIcon, GiftIcon } from './icons';
 import { Layout, type PageContext } from './layout';
 
 export function localizedPerk(p: Perk, locale: Locale): PerkText {
   return locale === 'en' ? p : p.translations[locale];
 }
-
-/** A localized "{date}" template around a UTC <time> that app.js rewrites to the reader's local time. */
-const AtTime: FC<{ template: string; iso: string; locale: Locale }> = ({ template, iso, locale }) => {
-  const [before, after] = template.split('{date}');
-  const utc = formatUtcDateTime(iso, locale);
-  return (
-    <span>
-      {before}
-      <time datetime={iso} data-role="absolute-time" data-datetime={iso} title={utc}>
-        {utc}
-      </time>
-      {after}
-    </span>
-  );
-};
 
 /**
  * One official offer: value, deadline countdown, who qualifies, steps, and the official link.

@@ -39,7 +39,8 @@
     "effectiveAt": null,
     "effectiveNote": "Applied only when the user redeems it in Claude. No automatic account reset is asserted. The 2x usage applies automatically.",
     "resetOffer": {
-      "expiresOn": "2026-12-24"
+      "expiresOn": "2026-12-24",
+      "expiresAt": "2026-12-25T07:59:00Z"
     },
     "allocation": "subscription_usage",
     "audience": {
@@ -73,8 +74,8 @@
       }
     ],
     "firstPublishedAt": "2026-12-21T20:37:46Z",
-    "revisedAt": "2026-12-21T20:37:46Z",
-    "revision": 1,
+    "revisedAt": "2026-12-23T08:28:33Z",
+    "revision": 2,
     "alertRevision": 1,
     "relatedEventIds": [
       "2026-11-10-full-reset-pro-max-ultra-team"
@@ -202,7 +203,8 @@
     "effectiveAt": null,
     "effectiveNote": "Applied only when the subscriber redeems a Fable reset in Claude. On the weekly limit it restores only usage spent on Fable models. No automatic account reset is asserted.",
     "resetOffer": {
-      "expiresOn": "2027-03-08"
+      "expiresOn": "2027-03-08",
+      "expiresAt": "2027-03-09T07:59:00Z"
     },
     "allocation": "subscription_usage",
     "audience": {
@@ -260,8 +262,8 @@
       }
     ],
     "firstPublishedAt": "2026-11-09T20:24:45Z",
-    "revisedAt": "2026-11-15T14:37:24Z",
-    "revision": 3,
+    "revisedAt": "2026-12-23T08:28:33Z",
+    "revision": 4,
     "alertRevision": 1,
     "relatedEventIds": [
       "2026-11-09-fable-5-2-pro-reset"

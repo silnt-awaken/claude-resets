@@ -36,6 +36,11 @@ describe('perks content', () => {
     expect(loadContent().perks.map((p) => p.id)).toEqual(['cloud-sessions-credit', 'monthly-api-credits', 'claude-for-startups']);
   });
 
+  it('does not offer the startups program while Anthropic has applications closed', async () => {
+    expect(openPerks(loadContent().perks, new Date()).map((p) => p.id)).not.toContain('claude-for-startups');
+    expect(await (await request('/perks')).text()).not.toContain('startups-application');
+  });
+
   it('stores the cloud credit deadline as the official 11:59 PM Pacific cutoffs in UTC', () => {
     const credit = loadContent().perks.find((p) => p.id === 'cloud-sessions-credit')!;
     expect(credit.closesAt).toBe('2026-10-08T06:59:00Z'); // Oct 7 23:59 PDT (UTC-7)

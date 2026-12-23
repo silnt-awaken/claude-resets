@@ -94,6 +94,13 @@ export interface Correction {
   at: string;
 }
 
+export interface ResetOffer {
+  /** The expiry date as the source states it, in the source's own timezone. */
+  expiresOn: string;
+  /** The exact cutoff as a UTC instant, only when the source states a time and timezone. */
+  expiresAt?: string;
+}
+
 export interface ResetEvent {
   id: string;
   kind: EventKind;
@@ -110,7 +117,7 @@ export interface ResetEvent {
   effectiveNote?: string;
   schedule?: Schedule;
   /** A reset credit redeemed by the subscriber; never an already-applied usage reset. */
-  resetOffer?: { expiresOn: string };
+  resetOffer?: ResetOffer;
   allocation: 'subscription_usage' | 'api' | 'unspecified';
   audience: Audience;
   windows: ResetWindow[];

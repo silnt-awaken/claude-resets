@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { EventSource, ResetEvent, SourceAccount } from '../domain/types';
-import { eventInstant } from '../domain/content';
+import { eventInstant, isOfferExpired } from '../domain/content';
 import { formatDate, formatNumber, formatRelative, formatRelativeDays, formatUtcDateTime, interpolate, localizePath, type Dict, type Locale } from '../i18n';
 import type { PageContext } from './layout';
 import { ArrowIcon } from './icons';
@@ -108,6 +108,34 @@ export const ScopeChips: FC<{ e: ResetEvent; t: Dict; hideUnknownWindow?: boolea
   </>
 );
 
+/** A localized "{date}" template around a UTC <time> that app.js rewrites to the reader's local time. */
+export const AtTime: FC<{ template: string; iso: string; locale: Locale }> = ({ template, iso, locale }) => {
+  const [before, after] = template.split('{date}');
+  const utc = formatUtcDateTime(iso, locale);
+  return (
+    <span>
+      {before}
+      <time datetime={iso} data-role="absolute-time" data-datetime={iso} title={utc}>
+        {utc}
+      </time>
+      {after}
+    </span>
+  );
+};
+
+/** Offer expiry: the exact cutoff (app.js rewrites it to local time) when the source states one, otherwise the stated date. */
+export const OfferExpiryChip: FC<{ ctx: PageContext; e: ResetEvent }> = ({ ctx, e }) => {
+  if (!e.resetOffer) return null;
+  const { t, locale, now } = ctx;
+  const template = isOfferExpired(e, now) ? t.resetOffer.expired : t.resetOffer.expires;
+  if (!e.resetOffer.expiresAt) return <span class="chip">{interpolate(template, { date: formatDate(e.resetOffer.expiresOn, locale) })}</span>;
+  return (
+    <span class="chip">
+      <AtTime template={template} iso={e.resetOffer.expiresAt} locale={locale} />
+    </span>
+  );
+};
+
 export const StatusChips: FC<{ e: ResetEvent; t: Dict }> = ({ e, t }) => (
   <>
     {e.resetOffer ? <span class="chip chip--sun">{t.resetOffer.label}</span> : e.kind === 'usage_reset' && e.eventStatus === 'confirmed' ? <span class="chip chip--mint">{t.resetOffer.applied}</span> : e.kind !== 'usage_reset' ? <span class="chip chip--rose">{t.kinds[e.kind]}</span> : null}
@@ -161,13 +189,13 @@ export const LogItem: FC<{ ctx: PageContext; e: ResetEvent; sourceById: Map<stri
           <StatusChips e={e} t={t} />
           <BegTotal ctx={ctx} eventId={e.id} count={begCount} />
           <ScopeChips e={e} t={t} />
-          {e.resetOffer ? <span class="chip">{interpolate(now.toISOString().slice(0, 10) > e.resetOffer.expiresOn ? t.resetOffer.expired : t.resetOffer.expires, { date: formatDate(e.resetOffer.expiresOn, locale) })}</span> : null}
+          <OfferExpiryChip ctx={ctx} e={e} />
         </div>
         <div class="log-links">
           <a href={src.url} target="_blank" rel="noopener noreferrer">
             {src.kind === 'web_page' ? t.hero.viewAnnouncement : t.archive.viewOnX} <ArrowIcon />
           </a>
-          {e.resetOffer && e.eventStatus === 'confirmed' && now.toISOString().slice(0, 10) <= e.resetOffer.expiresOn ? <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener noreferrer">{t.hero.checkUsage} <ArrowIcon /></a> : null}
+          {e.resetOffer && e.eventStatus === 'confirmed' && !isOfferExpired(e, now) ? <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener noreferrer">{t.hero.checkUsage} <ArrowIcon /></a> : null}
           {relays.map((r) => (
             <a href={r.url} target="_blank" rel="noopener noreferrer">
               {t.archive.relay}: @{r.handle}

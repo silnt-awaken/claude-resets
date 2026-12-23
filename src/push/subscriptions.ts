@@ -132,11 +132,6 @@ export async function isSubscriptionActive(db: D1Database, endpoint: string): Pr
   return !!row && row.active === 1;
 }
 
-export async function subscriptionLocale(db: D1Database, endpoint: string): Promise<Locale | null> {
-  const row = await db.prepare('SELECT locale FROM push_subscriptions WHERE endpoint = ?1').bind(endpoint).first<{ locale: string }>();
-  return row && isLocale(row.locale) ? (row.locale as Locale) : null;
-}
-
 export async function countActiveSubscriptions(db: D1Database): Promise<number> {
   const row = await db.prepare('SELECT COUNT(*) AS n FROM push_subscriptions WHERE active = 1').first<{ n: number }>();
   return row?.n ?? 0;

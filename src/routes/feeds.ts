@@ -26,7 +26,7 @@ function feedEvents(): ResetEvent[] {
 function describe(e: ResetEvent): string {
   const src = e.sources.find((s) => s.role === 'original') ?? e.sources[0]!;
   const parts = [e.summary];
-  if (e.resetOffer) parts.push(`Subscriber-redeemed reset credit. Stated expiry: ${e.resetOffer.expiresOn}. Check Claude for account availability and the exact deadline. Not counted as an already-applied reset.`);
+  if (e.resetOffer) parts.push(`Subscriber-redeemed reset credit. Stated expiry: ${e.resetOffer.expiresOn}${e.resetOffer.expiresAt ? ` (exactly ${e.resetOffer.expiresAt})` : ''}. Check Claude for account availability${e.resetOffer.expiresAt ? '' : ' and the exact deadline'}. Not counted as an already-applied reset.`);
   if (e.time.precision === 'date') parts.push(`Announced on ${e.time.announcedOn} (exact time not established).`);
   parts.push(`Audience: ${e.audience.statement}. Windows: ${e.windows.join(', ')}.`);
   if (e.correction) parts.push(`${e.correction.kind === 'retraction' ? 'Retracted' : 'Corrected'} (${e.correction.at}): ${e.correction.reason}`);

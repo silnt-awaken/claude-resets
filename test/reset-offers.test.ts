@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { __setContentForTests, activeResetOffers, loadContent, qualifyingResets, resetBoard } from '../src/domain/content';
+import { __setContentForTests, activeResetOffers, isOfferExpired, loadContent, qualifyingResets, resetBoard } from '../src/domain/content';
 import { resetEventSchema } from '../src/domain/schema';
 import { computeStatus } from '../src/domain/service';
 import { DEFAULT_FILTERS } from '../src/domain/filters';
@@ -36,6 +36,20 @@ describe('subscriber-redeemed reset offers', () => {
     expect(activeResetOffers([{ ...offer, editorialStatus: 'draft' }], new Date('2026-09-23T12:00:00Z'))).toHaveLength(0);
   });
 
+  it('keeps an offer with an exact cutoff live until that instant, past midnight UTC', () => {
+    const exact = { ...offer, resetOffer: { expiresOn: '2026-12-24', expiresAt: '2026-12-25T07:59:00Z' } };
+    expect(activeResetOffers([exact], new Date('2026-12-25T00:01:00Z'))).toHaveLength(1);
+    expect(isOfferExpired(exact, new Date('2026-12-25T07:58:59Z'))).toBe(false);
+    expect(isOfferExpired(exact, new Date('2026-12-25T07:59:00Z'))).toBe(true);
+    expect(activeResetOffers([exact], new Date('2026-12-25T07:59:00Z'))).toHaveLength(0);
+  });
+
+  it('records the holiday and Fable 5.2 cutoffs as the stated 11:59 PM Pacific', () => {
+    const at = (id: string) => loadContent().events.find((e) => e.id === id)!.resetOffer!.expiresAt;
+    expect(at('2026-12-21-holiday-reset-2x-usage')).toBe('2026-12-25T07:59:00Z'); // Dec 24 23:59 PST (UTC-8)
+    expect(at('2026-11-09-fable-5-2-resets')).toBe('2027-03-09T07:59:00Z'); // Mar 8 23:59 PST (UTC-8, before Mar 14)
+  });
+
   it('does not imply eligibility for an unspecified reset window', () => {
     const content = snapshotFor([offer]);
     const now = new Date('2026-09-23T12:00:00Z');
@@ -47,6 +61,10 @@ describe('subscriber-redeemed reset offers', () => {
     expect(resetEventSchema.safeParse({ ...offer, kind: 'usage_reset' }).success).toBe(false);
     expect(resetEventSchema.safeParse({ ...offer, resetOffer: { expiresOn: '2026-09-21' } }).success).toBe(false);
     expect(resetEventSchema.safeParse({ ...offer, resetOffer: { expiresOn: '2026-02-30' } }).success).toBe(false);
+    const withCutoff = (expiresAt: string) => resetEventSchema.safeParse({ ...offer, resetOffer: { expiresOn: '2026-10-22', expiresAt } }).success;
+    expect(withCutoff('2026-10-23T06:59:00Z')).toBe(true);
+    expect(withCutoff('2026-10-25T06:59:00Z')).toBe(false);
+    expect(withCutoff('2026-10-20T06:59:00Z')).toBe(false);
   });
 
   it('puts banked and applied resets in the same board with labels, expiry and source links', async () => {
@@ -84,5 +102,39 @@ describe('subscriber-redeemed reset offers', () => {
     const feed = await (await request('/feed.xml')).text();
     expect(feed).toContain('/resets/expired-credit');
     expect(feed).toContain('Subscriber-redeemed reset credit');
+  });
+
+  it('shows a card for every other live offer, soonest expiry first, without repeating the headline', async () => {
+    const credit = (id: string, on: string, expiresOn: string) => makeEvent({ id, kind: 'credit', on, resetOffer: { expiresOn } });
+    __setContentForTests(snapshotFor([
+      credit('headline', '2026-12-21', '2099-01-01'),
+      credit('ends-later', '2026-11-10', '2099-03-01'),
+      credit('ends-sooner', '2026-11-09', '2099-02-01'),
+      credit('ended', '2026-10-01', '2026-10-02'),
+    ]));
+    const html = await (await request('/')).text();
+    const cards = [...html.matchAll(/data-role="reset-offer" data-event-id="([^"]+)"/g)].map((m) => m[1]);
+    expect(cards).toEqual(['ends-sooner', 'ends-later']);
+    expect(html).toContain('Also available now');
+    expect(html.indexOf('data-role="hero"')).toBeLessThan(html.indexOf('data-role="reset-offer"'));
+  });
+
+  it('keeps showing a live offer when the newest one has expired', async () => {
+    __setContentForTests(snapshotFor([
+      makeEvent({ id: 'expired-headline', kind: 'credit', on: '2026-09-22', resetOffer: { expiresOn: '2026-09-23' } }),
+      makeEvent({ id: 'still-live', kind: 'credit', on: '2026-09-01', resetOffer: { expiresOn: '2099-03-08', expiresAt: '2099-03-09T07:59:00Z' } }),
+    ]));
+    const html = await (await request('/')).text();
+    expect(html).toContain('data-role="reset-offer" data-event-id="still-live"');
+    expect(html).toContain('data-datetime="2099-03-09T07:59:00Z"');
+    const status = await json<StatusResponse>('/api/v1/status');
+    expect(status.body.data.reset_offers[0]!.reset_offer).toEqual({ expires_on: '2099-03-08', expires_at: '2099-03-09T07:59:00Z' });
+  });
+
+  it('applies the plan filter to the extra cards', async () => {
+    const credit = (id: string, on: string, plans: Array<'pro' | 'max'>) => makeEvent({ id, kind: 'credit', on, resetOffer: { expiresOn: '2099-01-01' }, audience: { scope: 'limited', statement: 'some plans', plans } });
+    __setContentForTests(snapshotFor([credit('for-both', '2026-12-21', ['pro', 'max']), credit('for-max', '2026-11-09', ['max'])]));
+    expect(await (await request('/?audience=max')).text()).toContain('data-role="reset-offer" data-event-id="for-max"');
+    expect(await (await request('/?audience=pro')).text()).not.toContain('data-role="reset-offer"');
   });
 });

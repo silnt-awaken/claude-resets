@@ -182,8 +182,8 @@
         "label": "claude.com"
       }
     ],
-    "verifiedAt": "2026-10-06",
-    "verificationMethod": "Read the official program page on 2026-10-06 (benefits, eligibility, decision times and the application link). The page states no deadline. The expansion was announced on 2026-10-06 and reported by CNBC and TechCrunch the same day.",
+    "verifiedAt": "2026-12-23",
+    "verificationMethod": "Reread the official program page on 2026-12-23: the current cohort is full and new applications are not being accepted, so the perk is withdrawn. The page gives no closing date. Before relisting, recheck every benefit: the page no longer states the Claude Team year or the $1,000 API credit recorded here on 2026-10-06.",
     "translations": {
       "zh-CN": {
         "title": "Claude 创业公司计划（Claude for Startups）",
@@ -230,7 +230,7 @@
         ]
       }
     },
-    "active": true,
+    "active": false,
     "priority": 2
   }
 ]
