@@ -18,7 +18,7 @@ Mirrors `/goal#roadmap` on the site; the source of truth is `src/goal/roadmap.ts
 
 ## Alerts · October 2026 · Live
 
-- Browser push alerts when an applied reset is published.
+- Browser push alerts when a reset is published, applied or banked.
 - A Telegram community for site updates and shared reset posts.
 
 ## Wider coverage · 2027 · Next

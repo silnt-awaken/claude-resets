@@ -129,6 +129,11 @@ export function activeResetOffers(events: ResetEvent[], now: Date): ResetEvent[]
   return sortEventsDesc(resetOffers(events).filter((e) => e.eventStatus === 'confirmed' && eventDay(e) <= day && !isOfferExpired(e, now)));
 }
 
+/** Confirmed resets worth a browser alert: applied resets and banked ones. Other credits and announcements stay silent. */
+export function isAlertableReset(e: ResetEvent): boolean {
+  return isQualifyingReset(e) || (e.eventStatus === 'confirmed' && resetOffers([e]).length > 0);
+}
+
 function offerDeadline(e: ResetEvent): number {
   return Date.parse(e.resetOffer!.expiresAt ?? `${e.resetOffer!.expiresOn}T23:59:59Z`);
 }

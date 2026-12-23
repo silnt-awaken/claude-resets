@@ -158,6 +158,17 @@ describe('alert creation and delivery', () => {
     expect(r2.sent).toBe(0);
   });
 
+  it('never delivers a queued reset alert once the offer has expired', async () => {
+    const offer = makeEvent({ id: 'offer', kind: 'credit', at: '2026-09-17T09:00:00Z', resetOffer: { expiresOn: NOW.toISOString().slice(0, 10), expiresAt: new Date(NOW.getTime() + 60_000).toISOString() } });
+    __setContentForTests(snapshotFor([offer]));
+    await subscribe(1, 'en', '2026-09-01T10:00:00Z');
+    await createAlert(db(), offer, 'reset', NOW, NOW);
+    const transport = fakeTransport(() => 201);
+    const r = await drainPushJobs(env as unknown as Env, { now: new Date(NOW.getTime() + 120_000), transport });
+    expect(r.expired).toBe(1);
+    expect(transport.sent).toHaveLength(0);
+  });
+
   it('respects the global pause switch and the disabled state without touching subscriptions', async () => {
     __setContentForTests(snapshotFor([event]));
     await subscribe(1, 'en', '2026-09-17T10:00:00Z');

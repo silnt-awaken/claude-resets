@@ -31,7 +31,7 @@ Channels: **browser push** (implemented, real Web Push with VAPID via `@block65/
 
 Pipeline:
 
-1. `content:publish` → `/admin/publish` records the publication (`publications`, unique per event+revision) and, for a first confirmed usage reset, inserts one `alerts` row (unique per event, alertRevision, kind) and fans out `push_jobs` for active subscriptions created at or before the cutoff (`INSERT OR IGNORE … SELECT`, unique per alert+subscription).
+1. `content:publish` → `/admin/publish` records the publication (`publications`, unique per event+revision) and, for a first confirmed reset (applied or banked), inserts one `alerts` row (unique per event, alertRevision, kind) and fans out `push_jobs` for active subscriptions created at or before the cutoff (`INSERT OR IGNORE … SELECT`, unique per alert+subscription).
 2. The cron trigger (`* * * * *`) calls `drainPushJobs` (and `tickGoal`, see `docs/goal.md`): leases up to 50 due jobs (`UPDATE … RETURNING` with a 5-minute lease so overlapping runs cannot double-send), sends, then marks `sent`, `pending` with exponential backoff (30 s doubling, max 1 h, 6 attempts), `failed`, `skipped` (subscription no longer active or event unpublished) or `expired` (alert older than `ALERT_MAX_AGE_HOURS`). `404`/`410` from the push service deactivates the subscription.
 3. `npm run outbox` shows the ledger and job states; `npm run outbox -- --drain` runs one batch by hand. Locally, `wrangler dev --test-scheduled` also exposes `/__scheduled`.
 

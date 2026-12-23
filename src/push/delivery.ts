@@ -8,7 +8,7 @@
 //   its lease, so overlapping or slow runs cannot double-send.
 
 import { buildPushPayload, type PushSubscription, type VapidKeys } from '@block65/webcrypto-web-push';
-import { findEvent, hashString, loadContent } from '../domain/content';
+import { findEvent, hashString, isOfferExpired, loadContent } from '../domain/content';
 import type { Locale, ResetEvent } from '../domain/types';
 import { siteConfig, type Env } from '../env';
 import { localizePath } from '../i18n';
@@ -225,6 +225,10 @@ export async function drainPushJobs(env: Env, options: DrainOptions = {}): Promi
     const event = findEvent(content.events, ctx.event_id);
     if (!event || event.editorialStatus !== 'published') {
       if (await finish('skipped', 'event not published in deployed content')) result.skipped++;
+      continue;
+    }
+    if (ctx.alert_kind === 'reset' && isOfferExpired(event, now)) {
+      if (await finish('expired', 'offer expired before delivery')) result.expired++;
       continue;
     }
     const locale = (['en', 'zh-CN', 'zh-TW', 'ja', 'ko'] as const).includes(ctx.locale as Locale) ? (ctx.locale as Locale) : 'en';

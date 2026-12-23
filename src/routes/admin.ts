@@ -3,7 +3,7 @@
 
 import { Hono } from 'hono';
 import { telegramAdmin } from './telegram';
-import { eventContentHash, findEvent, isQualifyingReset, loadContent } from '../domain/content';
+import { eventContentHash, findEvent, isAlertableReset, isOfferExpired, loadContent } from '../domain/content';
 import { resetEventSchema } from '../domain/schema';
 import type { ResetEvent } from '../domain/types';
 import { siteConfig, type Env } from '../env';
@@ -91,7 +91,8 @@ admin.post('/publish', async (c) => {
   const previouslyAnnounced = await db.prepare("SELECT 1 AS x FROM publications WHERE event_id = ?1 AND event_status = 'announced'").bind(req.eventId).first();
 
   if (req.mode === 'publish' && req.alertPolicy === 'default') {
-    if (!isQualifyingReset(req.event)) alert = { created: false, alertId: null, jobs: 0, reason: 'not a confirmed usage reset; no default alert' };
+    if (!isAlertableReset(req.event)) alert = { created: false, alertId: null, jobs: 0, reason: 'not a confirmed applied or banked reset; no default alert' };
+    else if (isOfferExpired(req.event, now)) alert = { created: false, alertId: null, jobs: 0, reason: 'the offer has already expired' };
     else if (backfilled) alert = { created: false, alertId: null, jobs: 0, reason: 'event was imported as history; alerts suppressed' };
     else if (await hasResetAlert(db, req.eventId)) alert = { created: false, alertId: null, jobs: 0, reason: 'a reset alert was already sent for this event; use a correction if subscribers must be told' };
     else {

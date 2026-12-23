@@ -117,6 +117,21 @@ describe('private publication endpoint', () => {
     expect(res.body.alert.jobs).toBe(2);
   });
 
+  it('alerts once for a fresh banked reset, and never for an expired one or a credit that is not a reset', async () => {
+    const recent = new Date(Date.now() - 3_600_000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const banked = makeEvent({ id: 'banked', kind: 'credit', at: recent, resetOffer: { expiresOn: '2099-01-01' } });
+    const ended = makeEvent({ id: 'ended', kind: 'credit', at: recent, resetOffer: { expiresOn: recent.slice(0, 10), expiresAt: recent } });
+    const plainCredit = makeEvent({ id: 'plain-credit', kind: 'credit', at: recent });
+    __setContentForTests(snapshotFor([banked, ended, plainCredit]));
+    await subscribe(1, '2020-01-01T00:00:00Z');
+    const publish = async (event: ResetEvent) => (await json<{ alert: { created: boolean; jobs: number; reason?: string } }>('/admin/publish', adminInit({ eventId: event.id, mode: 'publish', event }))).body.alert;
+    expect(await publish(banked)).toMatchObject({ created: true, jobs: 1 });
+    expect((await publish(banked)).reason).toMatch(/already sent/);
+    expect(await publish(ended)).toMatchObject({ created: false, reason: 'the offer has already expired' });
+    expect(await publish(plainCredit)).toMatchObject({ created: false });
+    expect(await jobCount()).toBe(1);
+  });
+
   it('keeps silent edits silent and sends explicit corrections only to the original recipients', async () => {
     const recent = new Date(Date.now() - 3_600_000).toISOString().replace(/\.\d{3}Z$/, 'Z');
     const v1 = makeEvent({ id: 'evt', at: recent });

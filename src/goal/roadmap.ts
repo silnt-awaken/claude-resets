@@ -43,7 +43,7 @@ export const ROADMAP: RoadmapPhase[] = [
     when: 'October 2026',
     status: 'done',
     items: [
-      'Browser push alerts when an applied reset is published.',
+      'Browser push alerts when a reset is published, applied or banked.',
       'A Telegram community for site updates and shared reset posts.',
     ],
   },
